@@ -7,7 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-hive-lime: #c6f135;
+  --color-hive-violet: #7b3ff2;
+  --color-hive-muted: #9a9a9a;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -117,6 +120,159 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Hero wash and square grid, fixed behind the whole page. Pluses and ink clouds
+   sit above this same 56px grid. */
+.landing-backdrop,
+.hero-stage {
+  --hero-grid: 56px;
+}
+
+.landing-backdrop {
+  position: relative;
+  isolation: isolate;
+  background-color: #fcfbfe;
+}
+
+.landing-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #fcfbfe;
+  background-image:
+    radial-gradient(ellipse 58% 72% at 4% 42%, rgba(255, 224, 196, 0.95), transparent 62%),
+    radial-gradient(ellipse 62% 78% at 98% 40%, rgba(214, 186, 255, 0.85), transparent 64%),
+    radial-gradient(ellipse 36% 42% at 72% 88%, rgba(230, 210, 255, 0.55), transparent 70%),
+    linear-gradient(to right, rgba(90, 70, 60, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 70, 60, 0.09) 1px, transparent 1px);
+  background-size: auto, auto, auto, var(--hero-grid) var(--hero-grid), var(--hero-grid) var(--hero-grid);
+}
+
+.landing-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-spots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-spot {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.landing-spot-patch {
+  border-radius: 46% 54% 40% 60%;
+  filter: blur(12px);
+}
+
+.landing-cursors {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The pointer PNG is purple. A mask keeps the shape and lets each copy take a new color. */
+.landing-cursor {
+  position: absolute;
+  background-color: var(--cursor-color);
+  -webkit-mask-image: url("/marketing/hero-cursor.png");
+  mask-image: url("/marketing/hero-cursor.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.landing-backdrop > :not(.landing-marks, .landing-spots, .landing-cursors) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section fills would hide the shared backdrop. Cards inside each section keep their own fills. */
+.landing-backdrop > section {
+  background: transparent !important;
+}
+
+.hero-backdrop {
+  background: none;
+}
+
+.hero-plus {
+  left: calc(var(--plus-col) * var(--hero-grid));
+  top: calc(var(--plus-row) * var(--hero-grid));
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-plus[data-side="end"] {
+  left: auto;
+  right: calc(var(--plus-col) * var(--hero-grid));
+  transform: translate(50%, -50%);
+}
+
+.landing-cloud {
+  position: absolute;
+  top: calc(var(--mark-row) * var(--hero-grid));
+}
+
+.landing-cloud[data-side="start"] {
+  left: calc(var(--mark-col) * var(--hero-grid));
+}
+
+.landing-cloud[data-side="end"] {
+  right: calc(var(--mark-col) * var(--hero-grid));
+}
+
+.hero-plus::before,
+.hero-plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #b7b2aa;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.hero-plus::before {
+  width: 42px;
+  height: 2px;
+}
+
+.hero-plus::after {
+  width: 2px;
+  height: 42px;
+}
+
+@media (max-width: 1023px) {
+  .hero-plus[data-screen="wide"],
+  .landing-mark[data-screen="wide"] {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-plus[data-screen="narrow"],
+  .landing-mark[data-screen="narrow"] {
+    display: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -127,4 +283,119 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Creator shell bars. Light mode recolors the shared white utilities in one place. */
+.creator-topbar {
+  background-color: rgb(0 0 0 / 0.2);
+}
+
+.creator-tabbar {
+  border-color: rgb(255 255 255 / 0.2);
+  background-color: rgb(9 9 11 / 0.8);
+}
+
+@media (min-width: 64rem) {
+  .creator-topbar {
+    border-radius: 28px;
+    background-color: rgb(255 255 255 / 0.1);
+  }
+}
+
+[data-theme="light"] {
+  color: #24182f;
+  color-scheme: light;
+}
+
+[data-theme="light"] .creator-topbar,
+[data-theme="light"] .creator-tabbar {
+  border-color: rgb(36 24 47 / 0.1);
+  background-color: rgb(255 255 255 / 0.55);
+  box-shadow: none;
+  color: #24182f;
+}
+
+[data-theme="light"] [class~="text-white"] {
+  color: #24182f;
+}
+
+[data-theme="light"] [class~="text-white/80"],
+[data-theme="light"] [class~="text-white/85"] {
+  color: #3a2c4e;
+}
+
+[data-theme="light"] [class~="text-white/70"],
+[data-theme="light"] [class~="text-white/75"] {
+  color: #5c4d72;
+}
+
+[data-theme="light"] [class~="text-white/55"],
+[data-theme="light"] [class~="text-white/60"],
+[data-theme="light"] [class~="text-white/65"] {
+  color: #6d5e84;
+}
+
+[data-theme="light"] [class~="text-white/50"] {
+  color: #7a6b90;
+}
+
+[data-theme="light"] [class~="text-hive-lime"] {
+  color: #4a6708;
+}
+
+[data-theme="light"] [class~="text-rose-200"] {
+  color: #be123c;
+}
+
+[data-theme="light"] [class~="placeholder:text-white/50"]::placeholder {
+  color: #7a6b90;
+}
+
+/* Cards stay see-through so the pastel background shows through the blur. Frosted, no drop shadow. */
+[data-theme="light"] [class~="bg-white/15"] {
+  background-color: rgb(255 255 255 / 0.18);
+  box-shadow: none;
+}
+
+[data-theme="light"] [class~="bg-white/10"] {
+  background-color: rgb(120 90 170 / 0.1);
+}
+
+[data-theme="light"] [class~="bg-white/5"] {
+  background-color: rgb(120 90 170 / 0.06);
+}
+
+[data-theme="light"] [class~="bg-white/25"] {
+  background-color: rgb(90 70 120 / 0.35);
+}
+
+[data-theme="light"] [class~="border-white/15"],
+[data-theme="light"] [class~="border-white/20"],
+[data-theme="light"] [class~="border-white/30"],
+[data-theme="light"] [class~="border-white/35"],
+[data-theme="light"] [class~="border-white/40"] {
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+[data-theme="light"] [class~="hover:bg-white/10"]:hover {
+  background-color: rgb(36 24 47 / 0.06);
+}
+
+[data-theme="light"] [class~="bg-zinc-950/80"],
+[data-theme="light"] [class~="bg-zinc-950/90"] {
+  background-color: rgb(255 255 255 / 0.28);
+  box-shadow: none;
+  color: #24182f;
+}
+
+/* The black total tile stays dark so the green number still shows. */
+[data-theme="light"] [class~="bg-zinc-950/75"] {
+  border-color: rgb(255 255 255 / 0.2);
+  background-color: rgb(24 16 40 / 0.92);
+  color: #fff;
+}
+
+[data-theme="light"] [class~="bg-zinc-950/75"] [class~="text-hive-lime"],
+[data-theme="light"] [class~="bg-zinc-950"] [class~="text-hive-lime"] {
+  color: #c6f135;
 }
