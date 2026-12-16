@@ -1,11 +1,11 @@
 /** One number on the dashboard. Lime and ink match the highlighted tiles in the reference layout. */
 
-import { glassPanel } from "@/components/shared/glass"
+import { glassPanel, inkPanel } from "@/components/shared/glass"
 
 const tones = {
   glass: glassPanel,
   lime: "rounded-[28px] bg-hive-lime text-zinc-950",
-  ink: "rounded-[28px] border border-white/20 bg-zinc-950/75 text-white",
+  ink: inkPanel,
 }
 
 export function StatCard({

@@ -1,10 +1,10 @@
 "use client"
 
 import { categoryOptions } from "@/config/profile-options"
-import { CountedField } from "@/features/onboarding/components/counted-field"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
+import { CountedField } from "@/components/shared/counted-field"
+import { FieldMessage } from "@/components/shared/field-message"
 import { ImageUpload } from "@/features/onboarding/components/image-upload"
-import { onboardingField, onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import { BRAND_DESCRIPTION_MAX, onboardingCopy } from "@/features/onboarding/constants"
 import type { BrandDraft } from "@/features/onboarding/brand-draft"
 

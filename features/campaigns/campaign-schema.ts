@@ -24,6 +24,12 @@ const maxDeliverablesLength = 500
 const maxDosLength = 1000
 const maxSpots = 100
 
+/** UI counters read the same limits as validation rather than copying them. */
+export const campaignFieldLimits = {
+  title: maxTitleLength, brief: maxBriefLength, deliverables: maxDeliverablesLength,
+  dos_and_donts: maxDosLength, spots: maxSpots,
+}
+
 /** Kept so the commission setting is not forgotten when payouts are built. */
 export const campaignCommissionPercent = PLATFORM_COMMISSION_PERCENT
 

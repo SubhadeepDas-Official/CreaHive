@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { connection } from "next/server"
 import { routes } from "@/config/routes"
 import { createServerSupabase } from "@/lib/supabase/server"
 
@@ -13,7 +14,7 @@ const brandDoneRow = z.object({ onboarding_completed: z.boolean(), brand_name: z
 export type OnboardingView =
   | { status: "signed_out" }
   | { status: "error" }
-  | { status: "done"; role: "creator" | "brand" | "admin"; profileName: string | null }
+  | { status: "done"; role: "creator" | "brand" | "admin"; profileName: string | null; userId: string }
   | { status: "creator" }
   | { status: "brand" }
 
@@ -29,6 +30,8 @@ function finishedProfile(role: "creator" | "brand", row: unknown) {
 }
 
 export async function getOnboardingView(): Promise<OnboardingView> {
+  // Session validation uses live cookies and token expiry; never prerender it.
+  await connection()
   const supabase = await createServerSupabase()
   if (!supabase) return { status: "signed_out" }
   const { data: userData, error: userError } = await supabase.auth.getUser()
@@ -42,7 +45,7 @@ export async function getOnboardingView(): Promise<OnboardingView> {
   if (profileError) return { status: "error" }
   const parsedRole = roleRow.safeParse(profile)
   if (!parsedRole.success) return { status: "error" }
-  if (parsedRole.data.role === "admin") return { status: "done", role: "admin", profileName: null }
+  if (parsedRole.data.role === "admin") return { status: "done", role: "admin", profileName: null, userId: userData.user.id }
 
   const isBrand = parsedRole.data.role === "brand"
   const table = isBrand ? "brand_profiles" : "creator_profiles"
@@ -56,7 +59,7 @@ export async function getOnboardingView(): Promise<OnboardingView> {
   if (!row) return isBrand ? { status: "brand" } : { status: "creator" }
   const finished = finishedProfile(parsedRole.data.role, row)
   if (!finished) return { status: "error" }
-  if (finished.done) return { status: "done", role: parsedRole.data.role, profileName: finished.name }
+  if (finished.done) return { status: "done", role: parsedRole.data.role, profileName: finished.name, userId: userData.user.id }
   return isBrand ? { status: "brand" } : { status: "creator" }
 }
 

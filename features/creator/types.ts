@@ -3,34 +3,10 @@
  * Campaign and membership fields match the database. Extra fields are marked.
  */
 
-import type { CampaignCreatorStatus, CampaignStatus } from "@/features/campaigns/campaign-status"
-import type { BadgeTone } from "@/components/shared/status-badge"
+import type { CampaignCreatorStatus } from "@/features/campaigns/campaign-status"
+export type { CampaignRecord } from "@/features/campaigns/types"
 
-export type CampaignRecord = {
-  id: string
-  brand_id: string
-  title: string
-  brief: string
-  deliverables: string
-  dos_and_donts: string | null
-  usage_rights: "organic_only" | "organic_and_ads"
-  product_provided: boolean
-  pay_per_creator_paise: number
-  spots_total: number
-  /** Not a database column. Counts applications that hold a spot. */
-  spots_held: number
-  min_followers: number
-  required_niches: string[]
-  required_languages: string[]
-  apply_deadline: string
-  content_due_days: number
-  revision_rounds: number
-  review_window_days: number
-  status: CampaignStatus
-  funded_at: string | null
-  created_at: string
-  updated_at: string
-}
+import type { BadgeTone } from "@/components/shared/status-badge"
 
 export type MembershipRecord = {
   id: string
@@ -42,10 +18,16 @@ export type MembershipRecord = {
   applied_at: string | null
   accepted_at: string | null
   status_changed_at: string
-  /** Not a database column. Shown when the brand asks for a new version. */
   revision_feedback: string | null
   /** Not a database column. Shown after approval. */
   expected_release_at: string | null
+  delivery_note?: string | null
+  delivery_path?: string | null
+  submitted_at?: string | null
+  revisions_used?: number
+  /** Set when the brand marks a direct payment. Empty until then. */
+  payment_marked_at?: string | null
+  payment_note?: string | null
   created_at: string
   updated_at: string
 }
@@ -117,12 +99,25 @@ export type ExploreBrand = {
 }
 
 export type CreatorHome = {
+  activeCampaigns: {
+    id: string
+    href: string
+    title: string
+    brandName: string
+    payLabel: string
+    deliverables: string
+  }[]
   name: string
   city: string
   followersLabel: string
   nicheLabels: string[]
   actions: { id: string; title: string; detail: string; href: string; statusLabel: string; tone: BadgeTone }[]
-  stats: { label: string; value: string; hint: string; tone: "glass" | "lime" | "ink" }[]
+  /** False while Creahive is not moving money. Home amounts are then the agreed pay. */
+  paymentsEnabled: boolean
+  pendingEarnings: {
+    totalLabel: string
+    campaigns: { id: string; title: string; brandName: string; amountLabel: string }[]
+  }
   /** Monthly net paise, January to December, for the home earnings charts. */
   earningYears: { year: number; months: number[] }[]
   /** Paid campaigns for each month of the current year. Amounts are net paise. */
@@ -190,6 +185,10 @@ export type Workspace = {
   paymentTitle: string
   paymentBody: string
   releaseLabel: string | null
+  /** True after the brand marks a direct payment and the creator has not confirmed it. */
+  canConfirmPayment: boolean
+  /** True 3 days after approval when the brand has not marked the payment. */
+  canReportNonPayment: boolean
   messages: { id: string; from: "creator" | "brand"; body: string; when: string }[]
   canReply: boolean
 }
@@ -217,9 +216,11 @@ export type EarningRow = {
 }
 
 export type EarningsPage = {
+  paymentsEnabled: boolean
   pendingLabel: string
   monthLabel: string
   lifetimeLabel: string
+  agreedLabel: string
   rows: EarningRow[]
 }
 
@@ -260,9 +261,4 @@ export type BrandPage = {
   campaigns: ExploreCampaign[]
 }
 
-export type CreatorShellData = {
-  name: string
-  initials: string
-  notificationUnread: number
-  messageUnread: number
-}
+export type { DashboardShellData } from "@/types/dashboard"

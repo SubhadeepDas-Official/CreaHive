@@ -1,9 +1,9 @@
 "use client"
 
 import { nicheOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
-import { MultiSelect } from "@/features/onboarding/components/multi-select"
-import { onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { FieldMessage } from "@/components/shared/field-message"
+import { MultiSelect } from "@/components/shared/multi-select"
+import { onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 /** Niches on their own step so the chips fit on one screen. */

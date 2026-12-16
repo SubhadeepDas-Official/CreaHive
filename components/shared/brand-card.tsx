@@ -19,7 +19,7 @@ export function BrandCard({
   stage: string
 }) {
   return (
-    <Link href={href} className={`flex flex-col gap-3 p-4 hover:border-hive-lime ${glassPanel}`}>
+    <Link href={href} prefetch={true} className={`flex flex-col gap-3 p-4 hover:border-hive-lime ${glassPanel}`}>
       <span className="grid size-12 place-items-center rounded-2xl bg-hive-lime text-sm font-semibold text-zinc-950">
         {initials}
       </span>

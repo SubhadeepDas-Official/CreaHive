@@ -17,7 +17,7 @@ export function NotificationItem({
   unread: boolean
 }) {
   return (
-    <Link href={href} className={`flex gap-3 px-4 py-3 ${glassPanel}`}>
+    <Link href={href} prefetch={true} className={`flex gap-3 px-4 py-3 ${glassPanel}`}>
       <span
         className={unread ? "mt-1 size-2.5 shrink-0 rounded-full bg-hive-lime" : "mt-1 size-2.5 shrink-0 rounded-full bg-white/25"}
         aria-hidden="true"

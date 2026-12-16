@@ -1,13 +1,11 @@
 import { z } from "zod"
+import { isBlockedPortfolioHost, socialPortfolioMessage } from "@/config/blocked-portfolio-hosts"
 import { choiceListSchema, choiceSchema } from "@/lib/option-schema"
 import { rupeesToPaise } from "@/lib/money"
 
 export { choiceListSchema, choiceSchema, rupeesToPaise }
 
 /** Shared checks for the creator and brand profile schemas. */
-
-// Instagram, Facebook, X, YouTube, and LinkedIn are allowed sample links. Messaging apps stay blocked.
-const blockedPortfolioHosts = ["tiktok.com", "t.me", "telegram.me", "wa.me", "whatsapp.com", "snapchat.com"]
 
 /** Adds https:// when the person left the scheme off. An existing http or https link is left as typed. */
 export function ensureHttps(value: string) {
@@ -22,10 +20,6 @@ function isHttpsUrl(value: string) {
   } catch {
     return false
   }
-}
-
-function isBlockedPortfolioHost(hostname: string) {
-  return blockedPortfolioHosts.some((host) => hostname === host || hostname.endsWith(`.${host}`))
 }
 
 /** A public https link. Portfolio links cannot point at a social profile. */
@@ -47,7 +41,7 @@ function portfolioHostIsAllowed(value: string) {
 }
 
 export const portfolioLinkSchema = httpsUrlSchema.refine(portfolioHostIsAllowed, {
-  message: "Use an Instagram, Facebook, Twitter, YouTube, or LinkedIn link.",
+  message: socialPortfolioMessage,
 })
 
 /** City shown on a public profile. Same rule for creators and brands. */

@@ -1,7 +1,7 @@
 "use client"
 
-import { FieldMessage } from "@/features/onboarding/components/field-message"
-import { onboardingField, onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { FieldMessage } from "@/components/shared/field-message"
+import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 /** Step 3. Price, turnaround, Instagram reach, and barter. */

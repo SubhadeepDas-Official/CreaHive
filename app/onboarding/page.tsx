@@ -4,7 +4,7 @@ import { routes } from "@/config/routes"
 import { BrandOnboardingForm } from "@/features/onboarding/components/brand-onboarding-form"
 import { CreatorOnboardingForm } from "@/features/onboarding/components/creator-onboarding-form"
 import { OnboardingFrame } from "@/features/onboarding/components/onboarding-frame"
-import { onboardingCard } from "@/features/onboarding/components/onboarding-styles"
+import { onboardingCard } from "@/components/shared/form-styles"
 import { onboardingCopy } from "@/features/onboarding/constants"
 import { getOnboardingView } from "@/features/onboarding/queries"
 

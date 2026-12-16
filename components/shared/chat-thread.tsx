@@ -1,20 +1,28 @@
 "use client"
 
 import { useState } from "react"
+import { InboxChatThread } from "@/components/shared/inbox-chat-thread"
+import type { ChatThreadProps } from "@/types/messaging"
 import { glassField, limeButton } from "@/components/shared/glass"
 
 /** Text chat for one campaign. Sending is handled by the parent. */
 
 const policy = "Keep communication on Creahive. Sharing phone numbers or emails is not allowed."
 
-export function ChatThread({
+export function ChatThread(props: ChatThreadProps) {
+  return props.variant === "inbox" ? <InboxChatThread {...props} /> : <StandardChatThread {...props} />
+}
+
+function StandardChatThread({
   messages,
   canReply,
   onSend,
+  viewer = "creator",
 }: {
   messages: { id: string; from: "creator" | "brand"; body: string; when: string }[]
   canReply: boolean
   onSend: (body: string) => string | null
+  viewer?: "creator" | "brand"
 }) {
   const [body, setBody] = useState("")
   const [error, setError] = useState("")
@@ -27,7 +35,7 @@ export function ChatThread({
           <li
             key={message.id}
             className={
-              message.from === "creator"
+              message.from === viewer
                 ? "ml-8 rounded-2xl bg-hive-lime px-3 py-2 text-sm text-zinc-950"
                 : "mr-8 rounded-2xl bg-white/10 px-3 py-2 text-sm text-white"
             }

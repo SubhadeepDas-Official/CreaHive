@@ -2,7 +2,7 @@
 
 import { routes } from "@/config/routes"
 import { campaignCreatorStatusLabels } from "@/features/campaigns/campaign-status"
-import { eligibilityReason, matchScore } from "@/features/creator/eligibility"
+import { eligibilityReason, matchScore } from "@/lib/campaign-eligibility"
 import {
   categoryLabel,
   initials,
@@ -11,7 +11,7 @@ import {
   spotsLeft,
   stageLabel,
   usageLabel,
-} from "@/features/creator/map-labels"
+} from "@/lib/profile-labels"
 import { creatorTone } from "@/features/creator/status-tone"
 import type {
   BrandRecord,
@@ -147,8 +147,19 @@ function applyState(membership: MembershipRecord | undefined, reason: string | n
   }
 }
 
-function findBrand(brands: BrandRecord[], id: string) {
-  return brands.find((item) => item.user_id === id) ?? brands[0]
+function findBrand(brands: BrandRecord[], id: string): BrandRecord {
+  return brands.find((item) => item.user_id === id) ?? {
+    user_id: id,
+    brand_name: "Brand",
+    description: "",
+    category: "",
+    city: "",
+    state: "",
+    brand_stage: "",
+    founded_year: 0,
+    ships_products: false,
+    preferred_languages: [],
+  }
 }
 
 function findMembership(memberships: MembershipRecord[], campaignId: string) {

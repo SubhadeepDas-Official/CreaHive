@@ -14,14 +14,14 @@ export function FileUploadBox({
   label: string
   hint: string
   accept: string
-  onFile: (file: File) => string | null
+  onFile: (file: File) => string | null | Promise<string | null>
 }) {
   const [message, setMessage] = useState("")
   const [hot, setHot] = useState(false)
 
   function take(file: File | undefined) {
     if (!file) return
-    setMessage(onFile(file) ?? "")
+    void Promise.resolve(onFile(file)).then((message) => setMessage(message ?? "Saved."))
   }
 
   return (

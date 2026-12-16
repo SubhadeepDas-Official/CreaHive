@@ -17,7 +17,7 @@ import { AccountExistsDialog, InvalidCredentialsDialog, NoAccountDialog } from "
 import { authHover, authOutline, authPrimary } from "@/features/auth/components/auth-button-classes"
 import { AuthCodeForm } from "@/features/auth/components/auth-code-form"
 import { EyeIcon, GoogleMark, RolePicker } from "@/features/auth/components/auth-marks"
-import { RippleButton } from "@/features/auth/components/ripple-button"
+import { RippleButton } from "@/components/shared/ripple-button"
 import { authCopy } from "@/features/auth/constants"
 import type { OtpPurpose } from "@/features/auth/schemas"
 import type { AuthResult } from "@/features/auth/types"
@@ -51,12 +51,14 @@ export function AuthPanel({
   const [error, setError] = useState("")
   const [pending, startTransition] = useTransition()
   const [showPassword, setShowPassword] = useState(false)
+  const [hydrated, setHydrated] = useState(false)
   const [codePurpose, setCodePurpose] = useState<OtpPurpose>("signup")
   const [accountExistsOpen, setAccountExistsOpen] = useState(accountExists)
   const [invalidOpen, setInvalidOpen] = useState(invalidCredentials)
   const [noAccountOpen, setNoAccountOpen] = useState(noAccount)
 
   useEffect(() => {
+    setHydrated(true)
     window.history.replaceState({ authMode: initialMode }, "")
     function onPop(event: PopStateEvent) {
       const next = event.state?.authMode
@@ -182,34 +184,35 @@ export function AuthPanel({
       ) : null}
 
       {mode === "login" || mode === "signup" ? (
-        <form className="mt-6 space-y-4" onSubmit={(event) => submit(event, mode === "login" ? loginAction : signupAction)}>
+        <form data-hydrated={hydrated ? "true" : "false"} className="mt-6 space-y-4" onSubmit={(event) => submit(event, mode === "login" ? loginAction : signupAction)}>
           {mode === "signup" ? <RolePicker role={role} warnKey={roleWarnKey} onChange={setRole} /> : null}
           <label className="block text-sm">
             Email
             <input className={`${field} mt-1.5`} name="email" type="email" autoComplete="email" placeholder="Enter your email" required />
           </label>
-          <label className="block text-sm">
+          <label className="block text-sm" htmlFor="auth-password">
             Password
-            <span className="relative mt-1.5 block">
-              <input
-                className={`${field} pr-12`}
-                name="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
-                placeholder="Enter your password"
-                minLength={8}
-                required
-              />
-              <RippleButton
-                type="button"
-                className={`absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full text-white/80 ${authHover}`}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                onClick={() => setShowPassword((current) => !current)}
-              >
-                <EyeIcon open={showPassword} />
-              </RippleButton>
-            </span>
           </label>
+          <span className="relative mt-1.5 block">
+            <input
+              id="auth-password"
+              className={`${field} pr-12`}
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              placeholder="Enter your password"
+              minLength={8}
+              required
+            />
+            <RippleButton
+              type="button"
+              className={`absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full text-white/80 ${authHover}`}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword((current) => !current)}
+            >
+              <EyeIcon open={showPassword} />
+            </RippleButton>
+          </span>
           {mode === "login" ? (
             <div className="flex items-center justify-between text-sm">
               <label className="flex cursor-pointer items-center gap-2">
