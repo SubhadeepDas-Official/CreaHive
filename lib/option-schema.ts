@@ -5,6 +5,11 @@ import type { ProfileOption } from "@/config/profile-options"
 
 type OptionList = readonly ProfileOption[]
 
+/** Keep only known option ids when converting a record or a multi-select value. */
+export function selectedIds<T extends ProfileOption>(options: readonly T[], selected: string[]): T["id"][] {
+  return options.filter(option => selected.includes(option.id)).map(option => option.id)
+}
+
 function optionIds<const T extends OptionList>(options: T) {
   return options.map((item) => item.id) as [T[number]["id"], ...T[number]["id"][]]
 }

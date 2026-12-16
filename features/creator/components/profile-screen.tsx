@@ -3,9 +3,16 @@
 import { glassPanel } from "@/components/shared/glass"
 import { PageHeader } from "@/components/shared/page-header"
 import { StatCard } from "@/components/shared/stat-card"
+import { PortfolioLinksForm } from "@/features/creator/components/portfolio-links-form"
 import type { CreatorProfileView } from "@/features/creator/types"
 
-export function ProfileScreen({ profile }: { profile: CreatorProfileView }) {
+export function ProfileScreen({
+  profile,
+  saveLinks,
+}: {
+  profile: CreatorProfileView
+  saveLinks?: (links: string[]) => Promise<{ ok: boolean; message: string }>
+}) {
   return (
     <div className="grid gap-4">
       <PageHeader title="Profile" subtitle="This is the public card brands can see." />
@@ -46,15 +53,19 @@ export function ProfileScreen({ profile }: { profile: CreatorProfileView }) {
           {profile.formats.join(", ")}
         </p>
         <p className="text-white/60">Samples</p>
-        <ul className="grid gap-1">
-          {profile.samples.map((sample) => (
-            <li key={sample}>
-              <a href={sample} className="text-hive-lime" rel="noopener noreferrer" target="_blank">
-                {sample}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {saveLinks ? (
+          <PortfolioLinksForm initialLinks={profile.samples} save={saveLinks} />
+        ) : (
+          <ul className="grid gap-1">
+            {profile.samples.map((sample) => (
+              <li key={sample}>
+                <a href={sample} className="text-hive-lime" rel="noopener noreferrer" target="_blank">
+                  {sample}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   )

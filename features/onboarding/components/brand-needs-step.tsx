@@ -1,9 +1,9 @@
 "use client"
 
 import { brandStageOptions, contentTypeOptions, indianStateOptions, languageOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
-import { MultiSelect } from "@/features/onboarding/components/multi-select"
-import { onboardingField, onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { FieldMessage } from "@/components/shared/field-message"
+import { MultiSelect } from "@/components/shared/multi-select"
+import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import type { BrandDraft } from "@/features/onboarding/brand-draft"
 
 /** Step 2. Content types, languages, stage, location, and shipping. */

@@ -1,11 +1,11 @@
 "use client"
 
 import { indianStateOptions, languageOptions } from "@/config/profile-options"
-import { CountedField } from "@/features/onboarding/components/counted-field"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
+import { CountedField } from "@/components/shared/counted-field"
+import { FieldMessage } from "@/components/shared/field-message"
 import { ImageUpload } from "@/features/onboarding/components/image-upload"
-import { MultiSelect } from "@/features/onboarding/components/multi-select"
-import { onboardingField, onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { MultiSelect } from "@/components/shared/multi-select"
+import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import { CREATOR_BIO_MAX } from "@/features/onboarding/constants"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 

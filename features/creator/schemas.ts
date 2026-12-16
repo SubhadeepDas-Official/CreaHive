@@ -2,14 +2,10 @@
 
 import { z } from "zod"
 import { campaignNoteSchema } from "@/features/campaigns/campaign-schema"
-import { MESSAGE_MAX, MAX_UPLOAD_BYTES } from "@/features/creator/constants"
+import { MAX_UPLOAD_BYTES } from "@/features/creator/constants"
 
-const passwordMin = 8
-const passwordMax = 72
 
 export { campaignNoteSchema }
-
-export const messageSchema = z.object({ body: z.string().trim().min(1, "Write a message.").max(MESSAGE_MAX) }).strict()
 
 export const uploadSchema = z
   .object({
@@ -40,22 +36,3 @@ export const payoutSchema = z
       })
       .strict(),
   ])
-
-export const passwordChangeSchema = z
-  .object({
-    current: z.string().min(passwordMin).max(passwordMax),
-    next: z.string().min(passwordMin, "Use at least 8 characters.").max(passwordMax),
-    confirm: z.string(),
-  })
-  .strict()
-  .refine((value) => value.next === value.confirm, { path: ["confirm"], message: "Those passwords do not match." })
-
-export const notificationPrefsSchema = z
-  .object({
-    campaign_updates: z.boolean(),
-    messages: z.boolean(),
-    payouts: z.boolean(),
-  })
-  .strict()
-
-export const deleteAccountSchema = z.object({ confirm: z.literal("DELETE", { error: "Type DELETE to confirm." }) }).strict()

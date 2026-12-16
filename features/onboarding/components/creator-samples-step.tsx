@@ -1,9 +1,9 @@
 "use client"
 
 import { contentFormatOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
-import { MultiSelect } from "@/features/onboarding/components/multi-select"
-import { onboardingField, onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { FieldMessage } from "@/components/shared/field-message"
+import { MultiSelect } from "@/components/shared/multi-select"
+import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 /** Formats and sample links. Niches stay on the previous step so this page fits. */
@@ -52,7 +52,7 @@ export function CreatorSamplesStep({
                 <input
                   value={link}
                   inputMode="url"
-                  placeholder="https:// or yoursite.com/sample"
+                  placeholder="https://drive.google.com/ or a Dropbox file link"
                   onChange={(event) => changeLink(index, event.target.value)}
                   className={onboardingField}
                 />

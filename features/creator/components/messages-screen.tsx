@@ -1,18 +1,17 @@
 "use client"
+import { messageSchema } from "@/lib/ui-schemas"
 
 import { useState } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
 import { glassPanel } from "@/components/shared/glass"
 import { PageHeader } from "@/components/shared/page-header"
 import { ChatThread } from "@/components/shared/chat-thread"
-import { messageSchema } from "@/features/creator/schemas"
-import { useDemoForm } from "@/features/creator/components/use-demo-form"
+
 import type { Conversation } from "@/features/creator/types"
 
 /** One conversation per campaign. */
 
 export function MessagesScreen({ conversations }: { conversations: Conversation[] }) {
-  const submitDemo = useDemoForm()
   const [selected, setSelected] = useState("")
   const current = conversations.find((item) => item.id === selected) ?? null
 
@@ -52,7 +51,7 @@ export function MessagesScreen({ conversations }: { conversations: Conversation[
               Back to messages
             </button>
             <h2 className="text-lg font-semibold">{current.title}</h2>
-            <ChatThread messages={current.messages} canReply={current.canReply} onSend={(body) => submitDemo(messageSchema, { body })} />
+            <ChatThread messages={current.messages} canReply={current.canReply} onSend={(body) => { const parsed = messageSchema.safeParse({ body }); return parsed.success ? "Send this from your account inbox." : parsed.error.issues[0]?.message ?? "Write a message." }} />
           </section>
         ) : (
           <p className={`hidden place-items-center p-6 text-sm text-white/70 lg:grid ${glassPanel}`}>Choose a conversation.</p>

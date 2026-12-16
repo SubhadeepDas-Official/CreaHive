@@ -6,7 +6,7 @@ import { routes } from "@/config/routes"
 import { completeBrandOnboarding } from "@/features/onboarding/actions"
 import { BrandAboutStep } from "@/features/onboarding/components/brand-about-step"
 import { BrandNeedsStep } from "@/features/onboarding/components/brand-needs-step"
-import { OnboardingShell } from "@/features/onboarding/components/onboarding-shell"
+import { OnboardingShell } from "@/components/shared/onboarding-shell"
 import {
   emptyBrandDraft,
   errorsForBrandStep,

@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
 
 # next.js
 /.next/
@@ -42,3 +45,7 @@ next-env.d.ts
 
 .cursor
 docs
+
+# Local production watch output
+/.next-watch/
+/.tsconfig.production-watch.json

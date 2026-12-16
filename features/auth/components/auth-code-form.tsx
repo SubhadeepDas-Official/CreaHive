@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { authHover, authPrimary } from "@/features/auth/components/auth-button-classes"
 import { OtpBoxes } from "@/features/auth/components/otp-boxes"
-import { RippleButton } from "@/features/auth/components/ripple-button"
+import { RippleButton } from "@/components/shared/ripple-button"
 import { AUTH_RESEND_COOLDOWN_SECONDS, authCopy } from "@/features/auth/constants"
 import type { OtpPurpose } from "@/features/auth/schemas"
 

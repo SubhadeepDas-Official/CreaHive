@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { authFill, authHover } from "@/features/auth/components/auth-button-classes"
-import { RippleLabel } from "@/features/auth/components/ripple-button"
+import { RippleLabel } from "@/components/shared/ripple-button"
 import { authCopy } from "@/features/auth/constants"
 
 /** Small icons and the brand/creator picker used on the auth card. */

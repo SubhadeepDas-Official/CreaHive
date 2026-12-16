@@ -1,7 +1,7 @@
 /** Workspace and message threads for one creator. */
 
 import { campaignCreatorStatusLabels, type CampaignCreatorStatus } from "@/features/campaigns/campaign-status"
-import { requirementLines, usageLabel } from "@/features/creator/map-labels"
+import { requirementLines, usageLabel } from "@/lib/profile-labels"
 import { creatorTone } from "@/features/creator/status-tone"
 import type {
   BrandRecord,
@@ -10,6 +10,7 @@ import type {
   MembershipRecord,
   Workspace,
 } from "@/features/creator/types"
+import { NON_PAYMENT_WAIT_MS } from "@/features/creator/constants"
 import { formatKolkataDate } from "@/lib/format"
 import { formatPaise } from "@/lib/money"
 
@@ -20,9 +21,10 @@ export function mapWorkspace(
   brand: BrandRecord,
   membership: MembershipRecord,
   messages: ChatLine[],
+  paymentsEnabled = false,
 ): Workspace {
   const closed = isClosed(membership.status)
-  const payment = paymentCopy(membership)
+  const payment = paymentCopy(membership, paymentsEnabled)
   return {
     id: campaign.id,
     title: campaign.title,
@@ -42,6 +44,8 @@ export function mapWorkspace(
     paymentTitle: payment.title,
     paymentBody: payment.body,
     releaseLabel: payment.release,
+    canConfirmPayment: !paymentsEnabled && membership.status === "approved" && Boolean(membership.payment_marked_at),
+    canReportNonPayment: unpaidLongEnough(membership, paymentsEnabled),
     messages: messages.map(toMessage),
     canReply: !closed,
   }
@@ -96,8 +100,9 @@ function mark(ids: CampaignCreatorStatus[], current: CampaignCreatorStatus) {
   }))
 }
 
-function paymentCopy(membership: MembershipRecord) {
+function paymentCopy(membership: MembershipRecord, paymentsEnabled: boolean) {
   const agreed = membership.agreed_pay_paise ? formatPaise(membership.agreed_pay_paise) : null
+  if (!paymentsEnabled) return directPayCopy(membership, agreed)
   if (membership.status === "paid") {
     return { title: "Paid", body: "The payout was sent.", release: `Paid on ${formatKolkataDate(membership.status_changed_at)}` }
   }
@@ -119,6 +124,43 @@ function paymentCopy(membership: MembershipRecord) {
     }
   }
   return { title: "No payout", body: "This campaign is not in progress.", release: null }
+}
+
+function directPayCopy(membership: MembershipRecord, agreed: string | null) {
+  if (membership.status === "paid") {
+    return {
+      title: "Payment confirmed",
+      body: "You confirmed that the brand paid you directly.",
+      release: `Confirmed on ${formatKolkataDate(membership.status_changed_at)}`,
+    }
+  }
+  if (membership.status === "approved" && membership.payment_marked_at) {
+    return {
+      title: "Confirm payment received",
+      body: agreed ? `${agreed} was agreed. Confirm only after the money arrives.` : "Confirm only after the money arrives.",
+      release: null,
+    }
+  }
+  if (membership.status === "approved" || membership.status === "accepted") {
+    return {
+      title: "Agreed pay",
+      body: agreed
+        ? `${agreed} was agreed. The brand pays you directly.`
+        : "The brand pays you directly.",
+      release: null,
+    }
+  }
+  if (membership.status === "submitted" || membership.status === "revision_requested") {
+    return { title: "Agreed pay", body: agreed ? `${agreed} was agreed.` : "Pay is agreed.", release: null }
+  }
+  return { title: "Agreed pay", body: "This campaign is not in progress.", release: null }
+}
+
+function unpaidLongEnough(membership: MembershipRecord, paymentsEnabled: boolean) {
+  if (paymentsEnabled || membership.status !== "approved" || membership.payment_marked_at) return false
+  const approvedAt = Date.parse(membership.status_changed_at)
+  if (Number.isNaN(approvedAt)) return false
+  return Date.now() - approvedAt >= NON_PAYMENT_WAIT_MS
 }
 
 function isClosed(status: CampaignCreatorStatus) {

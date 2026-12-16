@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
+const watchSlot = process.env.CREAHIVE_WATCH_SLOT;
+const watchingProduction = watchSlot === "a" || watchSlot === "b";
+
 const nextConfig: NextConfig = {
+  // Local production watch builds into an inactive slot without overwriting the live app.
+  ...(watchingProduction ? {
+    distDir: `.next-watch/${watchSlot}`,
+    typescript: { tsconfigPath: ".tsconfig.production-watch.json" },
+  } : {}),
+  // The development badge overlaps the rightmost mobile dashboard tab.
+  devIndicators: false,
+  // Playwright and local tools open the dev server as 127.0.0.1. Next blocks that host unless it is listed.
+  allowedDevOrigins: ["127.0.0.1"],
   images: {
     // A replaced file in public/ keeps the same address. The image optimizer
     // stores the old picture under that address for hours, so a refresh still

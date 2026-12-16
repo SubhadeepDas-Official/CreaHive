@@ -1,3 +1,4 @@
+import { inRange } from "@/lib/date-range"
 /** Filters for Explore and Earnings. They run on the lists the queries already returned. */
 
 import type { EarningRow, ExploreBrand, ExploreCampaign } from "@/features/creator/types"
@@ -11,29 +12,34 @@ export type CampaignFilter = {
   pay: string
   deadline: string
   product: string
-  sort: "newest" | "match"
   showIneligible: boolean
 }
 
-export function filterCampaigns(items: ExploreCampaign[], filters: CampaignFilter) {
+export type CampaignSort = "newest" | "match" | "pay-desc"
+export type BrandSort = "name-asc" | "name-desc"
+
+export function filterCampaigns(items: ExploreCampaign[], filters: CampaignFilter, sort: CampaignSort = "newest") {
   const query = filters.query.trim().toLowerCase()
   const next = items.filter((item) => matchesCampaign(item, filters, query))
-  next.sort((a, b) => compareCampaigns(a, b, filters.sort))
+  next.sort((a, b) => compareCampaigns(a, b, sort))
   return next
 }
 
 export function filterBrands(
   items: ExploreBrand[],
   filters: { query: string; category: string; state: string; stage: string },
+  sort: BrandSort = "name-asc",
 ) {
   const query = filters.query.trim().toLowerCase()
-  return items.filter((item) => {
-    if (filters.category !== "any" && item.categoryId !== filters.category) return false
-    if (filters.state !== "any" && item.stateId !== filters.state) return false
-    if (filters.stage !== "any" && item.stageId !== filters.stage) return false
-    if (query && !item.name.toLowerCase().includes(query)) return false
-    return true
-  })
+  return items
+    .filter((item) => {
+      if (filters.category !== "any" && item.categoryId !== filters.category) return false
+      if (filters.state !== "any" && item.stateId !== filters.state) return false
+      if (filters.stage !== "any" && item.stageId !== filters.stage) return false
+      if (query && !item.name.toLowerCase().includes(query)) return false
+      return true
+    })
+    .sort((a, b) => (sort === "name-desc" ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name)))
 }
 
 export function filterEarnings(items: EarningRow[], status: string, range: string) {
@@ -55,8 +61,9 @@ function matchesCampaign(item: ExploreCampaign, filters: CampaignFilter, query: 
   return true
 }
 
-function compareCampaigns(a: ExploreCampaign, b: ExploreCampaign, sort: CampaignFilter["sort"]) {
+function compareCampaigns(a: ExploreCampaign, b: ExploreCampaign, sort: CampaignSort) {
   if (sort === "match") return b.matchScore - a.matchScore || b.payPaise - a.payPaise
+  if (sort === "pay-desc") return b.payPaise - a.payPaise
   return Date.parse(b.createdAt) - Date.parse(a.createdAt)
 }
 
@@ -73,11 +80,4 @@ function inDeadline(iso: string, band: string) {
   const days = band === "7" ? 7 : 30
   const delta = Date.parse(iso) - Date.now()
   return delta >= 0 && delta <= days * day
-}
-
-function inRange(iso: string, range: string) {
-  if (range === "any") return true
-  const age = Date.now() - Date.parse(iso)
-  if (range === "30") return age >= 0 && age <= 30 * day
-  return age > 30 * day
 }

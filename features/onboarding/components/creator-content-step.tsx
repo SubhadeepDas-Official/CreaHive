@@ -1,10 +1,11 @@
 "use client"
 
 import { contentFormatOptions, nicheOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/features/onboarding/components/field-message"
-import { MultiSelect } from "@/features/onboarding/components/multi-select"
-import { SocialLinkIcon, socialLinkFields } from "@/features/onboarding/components/social-link-fields"
-import { onboardingLabel } from "@/features/onboarding/components/onboarding-styles"
+import { FieldMessage } from "@/components/shared/field-message"
+import { MultiSelect } from "@/components/shared/multi-select"
+import { socialPortfolioMessage } from "@/config/blocked-portfolio-hosts"
+import { sampleLinkFields } from "@/features/onboarding/components/social-link-fields"
+import { onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 /** Step 2. Niches, formats, and social sample links. Controls are a step larger than step 1 so the card stays full. */
@@ -19,7 +20,7 @@ export function CreatorContentStep({
   onChange: (patch: Partial<CreatorDraft>) => void
 }) {
   function changeLink(index: number, value: string) {
-    const portfolio_links = socialLinkFields.map((_, item) => draft.portfolio_links[item] ?? "")
+    const portfolio_links = sampleLinkFields.map((_, item) => draft.portfolio_links[item] ?? "")
     portfolio_links[index] = value
     onChange({ portfolio_links })
   }
@@ -48,21 +49,17 @@ export function CreatorContentStep({
         <FieldMessage message={errors.content_formats} />
       </div>
       <div className="space-y-[0.68rem]">
-        {socialLinkFields.map((field, index) => (
+        <p className="text-xs text-white/70">{socialPortfolioMessage}</p>
+        {sampleLinkFields.map((field, index) => (
           <div key={field.id}>
-            <div className="flex items-center gap-[0.56rem]">
-              <span className="grid size-[2.7rem] shrink-0 place-items-center rounded-full border border-white/35 text-white [&_svg]:size-[1.125rem]">
-                <SocialLinkIcon id={field.id} />
-              </span>
-              <input
-                value={draft.portfolio_links[index] ?? ""}
-                inputMode="url"
-                aria-label={field.label}
-                placeholder={field.label}
-                onChange={(event) => changeLink(index, event.target.value)}
-                className="h-[2.7rem] w-full rounded-full border border-white/40 bg-white/10 px-[0.9rem] text-[0.9rem] text-white outline-none placeholder:text-white/50 focus:border-white"
-              />
-            </div>
+            <input
+              value={draft.portfolio_links[index] ?? ""}
+              inputMode="url"
+              aria-label={`${field.label} ${index + 1}`}
+              placeholder="https://drive.google.com/…"
+              onChange={(event) => changeLink(index, event.target.value)}
+              className="h-[2.7rem] w-full rounded-full border border-white/40 bg-white/10 px-[0.9rem] text-[0.9rem] text-white outline-none placeholder:text-white/50 focus:border-white"
+            />
             <FieldMessage message={errors[`portfolio_links.${index}`]} />
           </div>
         ))}

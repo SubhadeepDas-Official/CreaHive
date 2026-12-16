@@ -7,7 +7,7 @@ import { completeCreatorOnboarding } from "@/features/onboarding/actions"
 import { CreatorAboutStep } from "@/features/onboarding/components/creator-about-step"
 import { CreatorContentStep } from "@/features/onboarding/components/creator-content-step"
 import { CreatorRatesStep } from "@/features/onboarding/components/creator-rates-step"
-import { OnboardingShell } from "@/features/onboarding/components/onboarding-shell"
+import { OnboardingShell } from "@/components/shared/onboarding-shell"
 import {
   emptyCreatorDraft,
   errorsForStep,

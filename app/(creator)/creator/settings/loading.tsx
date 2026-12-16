@@ -1,0 +1,6 @@
+/** Section placeholders while the settings route loads. */
+import { CreatorPageSkeleton } from "@/features/creator/components/page-skeleton"
+
+export default function Loading() {
+  return <CreatorPageSkeleton screen="settings" />
+}
