@@ -7,17 +7,14 @@ import { Bell } from "lucide-react"
 import { dashboardLinks } from "@/config/dashboard-navigation"
 import { useDemoToast } from "@/components/shared/demo-toast"
 import type { DashboardRole } from "@/types/dashboard"
-import { ThemeToggle } from "@/components/layout/theme-toggle"
 
-/** Bell, light/dark switch, and avatar. The menu links to Profile, Settings, and Log out. */
+/** Bell and avatar. The menu links to Profile, Settings, and Log out. */
 
 export function DashboardMenu({
   name,
   initials,
   unread,
   logout,
-  theme,
-  onToggleTheme,
   role = "creator",
   preview = false,
 }: {
@@ -25,8 +22,6 @@ export function DashboardMenu({
   initials: string
   unread: number
   logout: () => Promise<void>
-  theme: "dark" | "light"
-  onToggleTheme: () => void
   role?: DashboardRole
   preview?: boolean
 }) {
@@ -105,7 +100,6 @@ export function DashboardMenu({
           </span>
         ) : null}
       </Link>
-      <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       <div className="relative" ref={box} onKeyDown={handleMenuKey}>
         <button
           type="button"

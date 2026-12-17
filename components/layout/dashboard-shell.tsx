@@ -10,13 +10,12 @@ import {
   dashboardLinks,
   dashboardNavigation,
 } from "@/config/dashboard-navigation"
-import { useDashboardTheme } from "@/components/layout/use-dashboard-theme"
 import { DashboardMenu } from "@/components/layout/dashboard-menu"
 import { DashboardNav } from "@/components/layout/dashboard-nav"
 import { DemoToastProvider } from "@/components/shared/demo-toast"
 import type { DashboardRole, DashboardShellData } from "@/types/dashboard"
 
-/** Logged-in creator frame: glass sidebar, phone tab bar, and a dark or light background. */
+/** Logged-in frame: glass sidebar, phone tab bar, and a dark background. */
 
 export function DashboardShell({
   shell,
@@ -36,8 +35,6 @@ export function DashboardShell({
     usePathname().replace(/^\/preview\/brand/, "/brand"),
     role
   )
-  const { theme, toggleTheme } = useDashboardTheme()
-
   return (
     <DemoToastProvider>
       <div
@@ -60,7 +57,7 @@ export function DashboardShell({
                   alt=""
                   width={28}
                   height={28}
-                  className={theme === "dark" ? "invert" : undefined}
+                  className="invert"
                 />
                 <span className="text-lg font-extrabold tracking-tight">
                   CreaHive
@@ -101,8 +98,6 @@ export function DashboardShell({
                 initials={shell.initials}
                 unread={shell.notificationUnread}
                 logout={logout}
-                theme={theme}
-                onToggleTheme={toggleTheme}
                 role={role}
                 preview={preview}
               />
