@@ -4,8 +4,6 @@ import { myCampaignTabs } from "@/features/creator/constants"
 import { routes } from "@/config/routes"
 import type { DashboardRole } from "@/types/dashboard"
 
-export const THEME_STORAGE_KEY = "creahive-theme"
-
 /** Brand subnavigation reuses canonical status labels and task views. */
 export const brandCampaignNavigation = [
   ...brandCampaignTabs,

@@ -1,22 +1,19 @@
-"use client"
-
-/** Shared appearance for the initial loader and the authenticated creator shell. */
+/** Shared dark appearance for the loader and the signed-in dashboard. */
 import type { CSSProperties, ReactNode } from "react"
-import { useDashboardTheme } from "@/components/layout/use-dashboard-theme"
 
-/** Mount above Suspense so appearance is available while authentication is pending. */
+const backdrop = "#000"
+
+/** Mount above Suspense so the dark background is there while authentication is pending. */
 export function DashboardThemeSurface({ children }: { children: ReactNode }) {
-  const { theme, backdrop } = useDashboardTheme()
   const style = {
     "--creator-backdrop": backdrop,
-    "--creator-skeleton-fill":
-      theme === "light" ? "#c9c2d3" : "rgb(255 255 255 / 0.1)",
+    "--creator-skeleton-fill": "rgb(255 255 255 / 0.1)",
     backgroundColor: backdrop,
   } as CSSProperties
   return (
-    <div data-theme={theme} style={style}>
+    <div data-theme="dark" style={style}>
       <style>{`
-        html,body{background:${backdrop};color-scheme:${theme};overscroll-behavior:none}
+        html,body{background:${backdrop};color-scheme:dark;overscroll-behavior:none}
         /* Minimal frost keeps the starfield visible through dark dashboard cards. */
         [data-theme="dark"] .dashboard-glass {
           background-color: rgb(255 255 255 / 0.04);

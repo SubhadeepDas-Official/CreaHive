@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { useDashboardTheme } from "@/components/layout/use-dashboard-theme"
 
 // Requested settings, shared by both roles and their loading shells.
 const speed = 30
@@ -17,11 +16,10 @@ type Meteor = { x: number; y: number; distance: number }
 /** Decorative canvas stays behind the UI and never causes React renders per frame. */
 export function DashboardStars() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const { theme } = useDashboardTheme()
 
   useEffect(() => {
     const element = canvas.current
-    if (theme !== "dark" || !element) return
+    if (!element) return
     const context = element.getContext("2d")
     if (!context) return
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -126,9 +124,8 @@ export function DashboardStars() {
       document.removeEventListener("visibilitychange", resume)
       motion.removeEventListener("change", resume)
     }
-  }, [theme])
+  }, [])
 
-  if (theme !== "dark") return null
   return (
     <canvas
       ref={canvas}

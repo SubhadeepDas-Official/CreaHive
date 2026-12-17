@@ -297,7 +297,7 @@
   }
 }
 
-/* Creator shell bars. Light mode recolors the shared white utilities in one place. */
+/* Creator shell bars. The dashboard is dark only. */
 .creator-topbar {
   background-color: rgb(0 0 0 / 0.2);
 }
@@ -312,104 +312,6 @@
     border-radius: 28px;
     background-color: rgb(255 255 255 / 0.1);
   }
-}
-
-[data-theme="light"] {
-  color: #24182f;
-  color-scheme: light;
-}
-
-[data-theme="light"] .creator-topbar,
-[data-theme="light"] .creator-tabbar {
-  border-color: rgb(36 24 47 / 0.1);
-  background-color: rgb(255 255 255 / 0.55);
-  box-shadow: none;
-  color: #24182f;
-}
-
-[data-theme="light"] [class~="text-white"] {
-  color: #24182f;
-}
-
-[data-theme="light"] [class~="text-white/80"],
-[data-theme="light"] [class~="text-white/85"] {
-  color: #3a2c4e;
-}
-
-[data-theme="light"] [class~="text-white/70"],
-[data-theme="light"] [class~="text-white/75"] {
-  color: #5c4d72;
-}
-
-[data-theme="light"] [class~="text-white/55"],
-[data-theme="light"] [class~="text-white/60"],
-[data-theme="light"] [class~="text-white/65"] {
-  color: #6d5e84;
-}
-
-[data-theme="light"] [class~="text-white/50"] {
-  color: #7a6b90;
-}
-
-[data-theme="light"] [class~="text-hive-lime"] {
-  color: #4a6708;
-}
-
-[data-theme="light"] [class~="text-rose-200"] {
-  color: #be123c;
-}
-
-[data-theme="light"] [class~="placeholder:text-white/50"]::placeholder {
-  color: #7a6b90;
-}
-
-/* Cards stay see-through so the pastel background shows through the blur. Frosted, no drop shadow. */
-[data-theme="light"] [class~="bg-white/15"] {
-  background-color: rgb(255 255 255 / 0.18);
-  box-shadow: none;
-}
-
-[data-theme="light"] [class~="bg-white/10"] {
-  background-color: rgb(120 90 170 / 0.1);
-}
-
-[data-theme="light"] [class~="bg-white/5"] {
-  background-color: rgb(120 90 170 / 0.06);
-}
-
-[data-theme="light"] [class~="bg-white/25"] {
-  background-color: rgb(90 70 120 / 0.35);
-}
-
-[data-theme="light"] [class~="border-white/15"],
-[data-theme="light"] [class~="border-white/20"],
-[data-theme="light"] [class~="border-white/30"],
-[data-theme="light"] [class~="border-white/35"],
-[data-theme="light"] [class~="border-white/40"] {
-  border-color: rgb(255 255 255 / 0.55);
-}
-
-[data-theme="light"] [class~="hover:bg-white/10"]:hover {
-  background-color: rgb(36 24 47 / 0.06);
-}
-
-[data-theme="light"] [class~="bg-zinc-950/80"],
-[data-theme="light"] [class~="bg-zinc-950/90"] {
-  background-color: rgb(255 255 255 / 0.28);
-  box-shadow: none;
-  color: #24182f;
-}
-
-/* The black total tile stays dark so the green number still shows. */
-[data-theme="light"] [class~="bg-zinc-950/75"] {
-  border-color: rgb(255 255 255 / 0.2);
-  background-color: rgb(24 16 40 / 0.92);
-  color: #fff;
-}
-
-[data-theme="light"] [class~="bg-zinc-950/75"] [class~="text-hive-lime"],
-[data-theme="light"] [class~="bg-zinc-950"] [class~="text-hive-lime"] {
-  color: #c6f135;
 }
 
 /* Auth notices, dashboard dialogs and popovers share one frosted glass surface. */
@@ -429,22 +331,7 @@
   background-color: rgb(0 0 0 / 0.55);
 }
 
-[data-theme="light"] .dashboard-overlay {
-  --frosted-background: rgb(255 255 255 / 0.65);
-  background-color: var(--frosted-background);
-  color: #24182f;
-}
-
-/* Review countdowns and form notices must remain legible on the light backdrop. */
-[data-theme="light"] [class~="text-amber-200"] {
-  color: #854d0e;
-}
-
-[data-theme="light"] [class~="text-red-200"] {
-  color: #be123c;
-}
-
-/* Reference-style inbox. Variables keep the same geometry in both themes. */
+/* Reference-style inbox. */
 .messaging-workspace {
   --chat-bg: rgb(19 21 27 / .82);
   --chat-soft: rgb(255 255 255 / .055);
@@ -464,14 +351,6 @@
   box-shadow: 0 4px 28px rgb(0 0 0 / .06);
   backdrop-filter: blur(6px);
   font-size: 13px;
-}
-[data-theme="light"] .messaging-workspace {
-  --chat-bg: #fff;
-  --chat-soft: #f7f7fa;
-  --chat-border: #eeeef2;
-  --chat-text: #262a33;
-  --chat-muted: #90939e;
-  --chat-selected: color-mix(in srgb, var(--color-hive-lime) 9%, white);
 }
 .inbox-panel, .conversation-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .inbox-panel { border-right: 1px solid var(--chat-border); }
