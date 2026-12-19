@@ -1,7 +1,7 @@
 "use client"
 
 import { contentFormatOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/components/shared/field-message"
+import { MissingMark } from "@/components/shared/required-mark"
 import { MultiSelect } from "@/components/shared/multi-select"
 import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
@@ -10,11 +10,11 @@ import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 export function CreatorSamplesStep({
   draft,
-  errors,
+  missing = {},
   onChange,
 }: {
   draft: CreatorDraft
-  errors: Record<string, string>
+  missing?: Record<string, string>
   onChange: (patch: Partial<CreatorDraft>) => void
 }) {
   function changeLink(index: number, value: string) {
@@ -35,16 +35,21 @@ export function CreatorSamplesStep({
   return (
     <>
       <div>
-        <p className={onboardingLabel}>Content formats</p>
+        <p className={onboardingLabel}>
+          Content formats
+          <MissingMark missing={missing} field="content_formats" />
+        </p>
         <MultiSelect
           options={contentFormatOptions}
           value={draft.content_formats}
           onChange={(content_formats) => onChange({ content_formats })}
         />
-        <FieldMessage message={errors.content_formats} />
       </div>
       <div>
-        <p className={onboardingLabel}>Portfolio links</p>
+        <p className={onboardingLabel}>
+          Sample link
+          <MissingMark missing={missing} field="portfolio_links" />
+        </p>
         <div className="space-y-1.5">
           {draft.portfolio_links.map((link, index) => (
             <div key={index}>
@@ -66,11 +71,9 @@ export function CreatorSamplesStep({
                   </button>
                 ) : null}
               </div>
-              <FieldMessage message={errors[`portfolio_links.${index}`]} />
             </div>
           ))}
         </div>
-        <FieldMessage message={errors.portfolio_links} />
         {draft.portfolio_links.length < 5 ? (
           <button type="button" onClick={addLink} className="mt-1.5 cursor-pointer text-xs font-medium text-hive-lime">
             Add another link

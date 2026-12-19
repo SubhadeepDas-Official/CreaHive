@@ -22,7 +22,7 @@ const tones: Partial<
 > = {
   draft: "zinc",
   awaiting_funding: "amber",
-  live: "lime",
+  live: "red",
   closed: "zinc",
   completed: "emerald",
   cancelled: "rose",

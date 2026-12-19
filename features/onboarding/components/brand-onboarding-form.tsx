@@ -14,6 +14,8 @@ import {
   type BrandDraft,
 } from "@/features/onboarding/brand-draft"
 
+const stepColors = ["onboarding-step-purple", "onboarding-step-turquoise"]
+
 const steps = [
   {
     title: "About your brand",
@@ -31,21 +33,13 @@ export function BrandOnboardingForm() {
   const router = useRouter()
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState<BrandDraft>(emptyBrandDraft)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [formError, setFormError] = useState("")
+  const [missing, setMissing] = useState<Record<string, string>>({})
   const [logoBusy, setLogoBusy] = useState(false)
   const [saving, setSaving] = useState(false)
   const current = steps[step] ?? steps[0]
 
   function change(patch: Partial<BrandDraft>) {
     setDraft((currentDraft) => ({ ...currentDraft, ...patch }))
-    if (!patch.logo_url) return
-    setErrors((currentErrors) => {
-      if (!currentErrors.logo_url) return currentErrors
-      const next = { ...currentErrors }
-      delete next.logo_url
-      return next
-    })
   }
 
   async function next() {
@@ -54,16 +48,13 @@ export function BrandOnboardingForm() {
     try {
       stepErrors = errorsForBrandStep(step, draft)
     } catch {
-      setFormError("Check the fields and press Next again.")
       return
     }
     if (Object.keys(stepErrors).length > 0) {
-      setErrors(stepErrors)
-      setFormError("Fix the fields marked in red, then press Next.")
+      setMissing(stepErrors)
       return
     }
-    setErrors({})
-    setFormError("")
+    setMissing({})
     if (step < steps.length - 1) {
       setStep(step + 1)
       return
@@ -73,9 +64,10 @@ export function BrandOnboardingForm() {
     setSaving(false)
     if (!result.ok) {
       const fieldErrors = result.fieldErrors ?? {}
-      setErrors(fieldErrors)
-      if (Object.keys(fieldErrors).length > 0) setStep(stepForBrandErrors(fieldErrors))
-      setFormError(result.message)
+      if (Object.keys(fieldErrors).length > 0) {
+        setMissing(fieldErrors)
+        setStep(stepForBrandErrors(fieldErrors))
+      }
       return
     }
     router.push(routes.signedIn)
@@ -89,11 +81,10 @@ export function BrandOnboardingForm() {
         total={steps.length}
         title={current.title}
         description={current.description}
+        className={stepColors[step] ?? ""}
         busy={logoBusy || saving}
-        notice={formError}
         onBack={() => {
-          setErrors({})
-          setFormError("")
+          setMissing({})
           setStep((value) => Math.max(0, value - 1))
         }}
         onNext={() => {
@@ -101,9 +92,9 @@ export function BrandOnboardingForm() {
         }}
       >
         {step === 0 ? (
-          <BrandAboutStep draft={draft} errors={errors} onChange={change} onLogoBusy={setLogoBusy} />
+          <BrandAboutStep draft={draft} missing={missing} onChange={change} onLogoBusy={setLogoBusy} />
         ) : null}
-        {step === 1 ? <BrandNeedsStep draft={draft} errors={errors} onChange={change} /> : null}
+        {step === 1 ? <BrandNeedsStep draft={draft} missing={missing} onChange={change} /> : null}
       </OnboardingShell>
     </div>
   )

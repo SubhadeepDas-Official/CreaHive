@@ -1,7 +1,7 @@
 "use client"
 
 /** Labeled text/number/date input used by filters and mock forms. */
-import { useId, type InputHTMLAttributes } from "react"
+import { useId, type InputHTMLAttributes, type ReactNode } from "react"
 import { glassField } from "@/components/shared/glass"
 import { FormField } from "@/components/shared/form-field"
 
@@ -11,7 +11,7 @@ export function TextInput({
   hint,
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & {
-  label: string
+  label: ReactNode
   error?: string
   hint?: string
 }) {

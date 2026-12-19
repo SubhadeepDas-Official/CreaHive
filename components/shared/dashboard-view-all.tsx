@@ -12,7 +12,7 @@ export function DashboardViewAll({
     <Link
       href={href}
       prefetch={true}
-      className="mt-auto block pt-3 text-sm font-semibold text-hive-lime hover:underline"
+      className="mt-auto block pt-3 text-sm font-extrabold text-zinc-950 underline"
     >
       {label} →
     </Link>

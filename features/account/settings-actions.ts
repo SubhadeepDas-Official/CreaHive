@@ -99,6 +99,15 @@ export async function updateAccountPassword(input: unknown): Promise<Result> {
   return { ok: false, message: "Your password could not be changed." }
 }
 
+export async function resendAccountPasswordCode(): Promise<Result> {
+  const session = await campaignSession()
+  if (!session || !allowAuthAttempt(`password-code:${session.userId}`)) {
+    return { ok: false, message: "A new code cannot be sent right now. Please try again later." }
+  }
+  const { error } = await session.db.auth.reauthenticate()
+  return error ? { ok: false, message: "The verification code could not be sent." } : { ok: true, message: "A new verification code was sent." }
+}
+
 export async function deleteOwnAccount(input: unknown): Promise<Result> {
   const parsed = deleteAccountSchema.safeParse(input)
   if (!parsed.success) return { ok: false, message: "Type DELETE to confirm." }

@@ -4,8 +4,7 @@ import { glassPanel } from "@/components/shared/glass"
 export function AuthPageSkeleton({ form = false }: { form?: boolean }) {
   return (
     <main
-      className="grid min-h-dvh place-items-center bg-cover bg-center p-6 text-white"
-      style={{ backgroundImage: "url(/marketing/auth-bg.jpg)" }}
+      className="grid min-h-dvh place-items-center p-6 text-zinc-950"
       role="status"
       aria-label="Loading page"
     >

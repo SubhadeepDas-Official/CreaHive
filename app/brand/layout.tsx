@@ -2,7 +2,7 @@
 import { Suspense } from "react"
 import { logoutAction } from "@/features/auth/actions"
 import { DashboardFrame } from "@/features/dashboard/components/dashboard-frame"
-import { DashboardThemeSurface } from "@/components/layout/dashboard-theme-surface"
+import { DashboardThemeSurface, dashboardOffWhite } from "@/components/layout/dashboard-theme-surface"
 import {
   BrandShellSkeleton,
   BrandRouteSkeleton,
@@ -16,7 +16,7 @@ export default function BrandLayout({
   children: React.ReactNode
 }) {
   return (
-    <DashboardThemeSurface>
+    <DashboardThemeSurface backdrop={dashboardOffWhite}>
       <Suspense
         fallback={
           <Suspense fallback={<BrandShellSkeleton />}>

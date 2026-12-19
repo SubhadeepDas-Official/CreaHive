@@ -1,7 +1,9 @@
 "use client"
 
 /** Brand notifications reuse the existing unread card and date helper. */
+import { useState } from "react"
 import { PageHeader } from "@/components/shared/page-header"
+import { useClearNotifications } from "@/features/notifications/components/unread-provider"
 import { MarkAllReadButton } from "@/components/shared/mark-all-read"
 import { NotificationItem } from "@/components/shared/notification-item"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -18,17 +20,30 @@ export function BrandNotificationsScreen({
   markAll: () => Promise<{ ok: boolean; message: string }>
 }) {
   const { href } = useBrandUI()
-  const unread = data.notifications.some((item) => item.unread)
+  const clearBadge = useClearNotifications()
+  const [readIds, setReadIds] = useState<string[]>([])
+  const visible = data.notifications.map((item) => ({
+    ...item,
+    unread: item.unread && !readIds.includes(item.id),
+  }))
+  const unread = visible.some((item) => item.unread)
   return (
     <div className="grid gap-4">
       <PageHeader
         title="Notifications"
         subtitle="Campaign updates and work that needs your attention."
       />
-      <MarkAllReadButton markAll={markAll} disabled={!unread} />
+      <MarkAllReadButton
+        markAll={markAll}
+        disabled={!unread}
+        onCleared={() => {
+          clearBadge()
+          setReadIds(data.notifications.map((item) => item.id))
+        }}
+      />
       {data.notifications.length ? (
         <ul className="grid gap-3">
-          {data.notifications.map((item) => (
+          {visible.map((item) => (
             <li key={item.id}>
               <NotificationItem
                 href={href(item.href || routes.brandCampaign(item.campaignId))}

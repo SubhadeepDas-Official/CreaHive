@@ -12,8 +12,12 @@ const UnreadContext = createContext<number | null>(null)
 export function useMessageUnread() { return useContext(UnreadContext) }
 
 /** Global badges read the same persisted cursors as the inbox, including other tabs. */
-export function UnreadProvider({ enabled, userId, children }: { enabled: boolean; userId: string; children: React.ReactNode }) {
-  const [unread, setUnread] = useState(0)
+export function adjustMessageUnread(delta: number) {
+  window.dispatchEvent(new CustomEvent("creahive-message-unread", { detail: delta }))
+}
+
+export function UnreadProvider({ enabled, userId, initial = 0, children }: { enabled: boolean; userId: string; initial?: number; children: React.ReactNode }) {
+  const [unread, setUnread] = useState(initial)
   const [presence, setPresence] = useState<ChatPresence>({})
   useEffect(() => {
     if (!enabled) return
@@ -46,10 +50,15 @@ export function UnreadProvider({ enabled, userId, children }: { enabled: boolean
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "chat_preferences", filter: `user_id=eq.${userId}` }, () => void refresh())
       .subscribe(status => { if (status === "SUBSCRIBED") void refresh() })
     const focus = () => { if (!document.hidden) void refresh() }
+    const adjust = (event: Event) => {
+      const delta = (event as CustomEvent<number>).detail
+      if (typeof delta === "number" && delta !== 0) setUnread(value => Math.max(0, value + delta))
+    }
+    window.addEventListener("creahive-message-unread", adjust)
     window.addEventListener("focus", focus); window.addEventListener("online", focus); document.addEventListener("visibilitychange", focus)
     const recovery = window.setInterval(focus, 30_000)
     void refresh()
-    return () => { active = false; subscriptions.close(); void db.removeChannel(channel); window.clearInterval(recovery); window.removeEventListener("focus", focus); window.removeEventListener("online", focus); document.removeEventListener("visibilitychange", focus) }
+    return () => { active = false; subscriptions.close(); void db.removeChannel(channel); window.clearInterval(recovery); window.removeEventListener("creahive-message-unread", adjust); window.removeEventListener("focus", focus); window.removeEventListener("online", focus); document.removeEventListener("visibilitychange", focus) }
   }, [enabled, userId])
   return <UnreadContext.Provider value={enabled ? unread : null}><PresenceContext.Provider value={presence}>{children}</PresenceContext.Provider></UnreadContext.Provider>
 }

@@ -47,6 +47,7 @@ export type BrandRecord = {
 
 export type MockCreator = {
   display_name: string
+  photo: string
   bio: string
   city: string
   state: string
@@ -236,6 +237,7 @@ export type CreatorNotification = {
 export type CreatorProfileView = {
   name: string
   initials: string
+  photoUrl: string
   city: string
   stateLabel: string
   bio: string

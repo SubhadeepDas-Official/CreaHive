@@ -9,18 +9,20 @@ export function ActiveCampaignsPanel({
   empty,
   numbered = false,
   href,
+  className = "",
 }: {
   count: number
   children: ReactNode
   empty: ReactNode
   numbered?: boolean
   href: string
+  className?: string
 }) {
   const List = numbered ? "ol" : "ul"
   return (
     <section
       aria-labelledby="active-campaigns-heading"
-      className={`flex min-w-0 flex-col gap-3 p-5 ${glassPanel}`}
+      className={`flex min-w-0 flex-col gap-3 p-5 ${glassPanel} ${className}`}
     >
       <div className="flex items-center justify-between gap-3">
         <h2 id="active-campaigns-heading" className="text-lg font-semibold">

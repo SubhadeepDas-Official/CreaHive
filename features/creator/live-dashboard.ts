@@ -15,6 +15,7 @@ import type { MockCreator } from "@/features/creator/types"
 const defaultPrefs: AccountPrefs = { campaign_updates: true, messages: true, payouts: true }
 const blankCreator: MockCreator = {
   display_name: "Creator",
+  photo: "",
   bio: "",
   city: "",
   state: "",

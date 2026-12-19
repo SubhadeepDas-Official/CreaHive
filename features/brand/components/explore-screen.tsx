@@ -25,6 +25,7 @@ import { SaveCreatorListsDialog } from "./save-creator-lists-dialog"
 import { creatorFilterDefaults } from "@/features/brand/constants"
 import { InviteDialog } from "@/features/brand/components/invite-dialog"
 import { useBrandUI } from "@/features/brand/components/brand-ui-provider"
+import { mixedCardFills } from "@/features/brand/card-fills"
 import { filterCreators } from "@/features/brand/filter"
 import { creatorProfile } from "@/features/brand/presentation"
 import type {
@@ -73,6 +74,7 @@ export function BrandExploreScreen({ data }: { data: BrandData }) {
       ),
     [data.creators, tab, selectedList, filters, sort]
   )
+  const cardFills = tab === "all" ? mixedCardFills(visible.map((item) => item.id)) : []
   return (
     <div className="grid gap-4">
       {!selectedList && <PageHeader
@@ -119,10 +121,11 @@ export function BrandExploreScreen({ data }: { data: BrandData }) {
       <p className="text-xs text-white/60">{visible.length} creators match</p>
       {visible.length || selectedList ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visible.map((creator) => (
+          {visible.map((creator, index) => (
             <CreatorCard
               compact
               key={creator.id}
+              fill={cardFills[index]}
               profile={creatorProfile(creator)}
               onView={() => setProfile(creator)}
               selection={selectedList && <label className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-white/25 bg-white/10">

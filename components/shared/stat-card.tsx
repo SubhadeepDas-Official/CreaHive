@@ -4,7 +4,7 @@ import { glassPanel, inkPanel } from "@/components/shared/glass"
 
 const tones = {
   glass: glassPanel,
-  lime: "rounded-[28px] bg-hive-lime text-zinc-950",
+  lime: "rounded-[18px] border-[2.5px] border-black bg-[#7fd4ff] text-zinc-950 shadow-[5px_5px_0_#111]",
   ink: inkPanel,
 }
 

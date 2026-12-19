@@ -2,7 +2,7 @@
 
 import { indianStateOptions, languageOptions } from "@/config/profile-options"
 import { CountedField } from "@/components/shared/counted-field"
-import { FieldMessage } from "@/components/shared/field-message"
+import { MissingMark } from "@/components/shared/required-mark"
 import { ImageUpload } from "@/features/onboarding/components/image-upload"
 import { MultiSelect } from "@/components/shared/multi-select"
 import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
@@ -13,12 +13,12 @@ import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 export function CreatorAboutStep({
   draft,
-  errors,
+  missing,
   onChange,
   onPhotoBusy,
 }: {
   draft: CreatorDraft
-  errors: Record<string, string>
+  missing: Record<string, string>
   onChange: (patch: Partial<CreatorDraft>) => void
   onPhotoBusy: (busy: boolean) => void
 }) {
@@ -29,34 +29,31 @@ export function CreatorAboutStep({
           <ImageUpload
             bucket="avatars"
             previewUrl={draft.photo_url}
-            error={errors.photo_url}
+            showMark={Boolean(missing.photo_url)}
             onUploaded={(url) => onChange({ photo_url: url })}
             onBusy={onPhotoBusy}
           />
           <div className="min-w-0 flex-1">
             <label className={onboardingLabel} htmlFor="display-name">
               Display name
+              <MissingMark missing={missing} field="display_name" />
             </label>
             <input
               id="display-name"
               value={draft.display_name}
               maxLength={40}
+              aria-required="true"
               placeholder="e.g. Riya S."
               onChange={(event) => onChange({ display_name: event.target.value })}
               className={onboardingField}
             />
           </div>
         </div>
-        {errors.display_name ? (
-          <div className="flex gap-3">
-            <span className="w-20 shrink-0" />
-            <FieldMessage message={errors.display_name} />
-          </div>
-        ) : null}
       </div>
       <div className="flex min-h-0 flex-[5] flex-col">
         <label className={onboardingLabel} htmlFor="bio">
           Bio
+          <MissingMark missing={missing} field="bio" />
         </label>
         <CountedField
           id="bio"
@@ -67,31 +64,33 @@ export function CreatorAboutStep({
           placeholder="What kind of videos do you make?"
           onChange={(bio) => onChange({ bio })}
         />
-        <FieldMessage message={errors.bio} />
       </div>
       <div className="flex shrink-0 gap-3">
         <div className="min-w-0 flex-1">
           <label className={onboardingLabel} htmlFor="city">
             City
+            <MissingMark missing={missing} field="city" />
           </label>
           <input
             id="city"
             value={draft.city}
             maxLength={80}
+            aria-required="true"
             placeholder="e.g. Mumbai"
             onChange={(event) => onChange({ city: event.target.value })}
             className={onboardingField}
           />
-          <FieldMessage message={errors.city} />
         </div>
         <div className="min-w-0 flex-1">
           <label className={onboardingLabel} htmlFor="state">
             State
+            <MissingMark missing={missing} field="state" />
           </label>
           <select
             id="state"
             value={draft.state}
             onChange={(event) => onChange({ state: event.target.value })}
+            aria-required="true"
             className={`${onboardingField} bg-zinc-950/70`}
           >
             <option value="">Choose a state</option>
@@ -101,19 +100,19 @@ export function CreatorAboutStep({
               </option>
             ))}
           </select>
-          <FieldMessage message={errors.state} />
         </div>
       </div>
-      {/* Does not shrink, so the warning line cannot clip the last language row. */}
       <div className="flex shrink-0 grow-[4] basis-0 flex-col pb-2">
-        <p className={onboardingLabel}>Languages</p>
+        <p className={onboardingLabel}>
+          Languages
+          <MissingMark missing={missing} field="languages" />
+        </p>
         <MultiSelect
           size="md"
           options={languageOptions}
           value={draft.languages}
           onChange={(languages) => onChange({ languages })}
         />
-        <FieldMessage message={errors.languages} />
       </div>
     </div>
   )

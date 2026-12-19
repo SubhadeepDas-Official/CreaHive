@@ -1,4 +1,5 @@
 /** Discovery card also supports applicant content without exposing starting prices. */
+import type { CSSProperties } from "react"
 import Link from "next/link"
 import { glassPanel } from "@/components/shared/glass"
 import { CreatorIdentity } from "@/components/shared/creator-identity"
@@ -11,6 +12,7 @@ export function CreatorCard({
   selection,
   children,
   compact = false,
+  fill,
 }: {
   compact?: boolean
   profile: {
@@ -28,6 +30,8 @@ export function CreatorCard({
   footer?: React.ReactNode
   selection?: React.ReactNode
   children?: React.ReactNode
+  /** Background for this card. Set per creator so neighbors are not a repeating sequence. */
+  fill?: string
 }) {
   const identity = (
     <CreatorIdentity
@@ -49,7 +53,8 @@ export function CreatorCard({
   return (
     <article
       aria-label={`${profile.name} creator`}
-      className={`flex min-w-0 flex-col ${compact ? "gap-2 p-3" : "gap-3 p-4"} ${glassPanel}`}
+      className={`${fill ? "creator-card-fill" : ""} flex min-w-0 flex-col ${compact ? "gap-2 p-3" : "gap-3 p-4"} ${glassPanel}`}
+      style={fill ? ({ "--card-fill": fill } as CSSProperties) : undefined}
     >
       {selection ? (
         <div className="flex min-w-0 items-start gap-2">

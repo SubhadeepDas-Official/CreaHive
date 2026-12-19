@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { authFill, authHover } from "@/features/auth/components/auth-button-classes"
 import { RippleLabel } from "@/components/shared/ripple-button"
 import { authCopy } from "@/features/auth/constants"
 
@@ -70,7 +69,7 @@ export function RolePicker({
         {(["brand", "creator"] as const).map((option) => (
           <RippleLabel
             key={option}
-            className={`grid h-11 place-items-center rounded-full border text-sm font-semibold ${authHover} ${role === option ? authFill : "border-white/30 text-white/70"}`}
+            className={`grid h-11 place-items-center rounded-xl border-[2.5px] border-black text-sm font-semibold text-zinc-950 shadow-[2px_2px_0_#111] ${role === option ? "bg-[#7fd4ff]" : "bg-white"}`}
           >
             <input
               className="sr-only"

@@ -13,7 +13,7 @@ export function PageHeader({
   subtitle?: string
   action?: React.ReactNode
 }) {
-  const heading = <h1 className="text-2xl font-semibold tracking-tight text-white">{title}</h1>
+  const heading = <h1 className="text-2xl font-extrabold tracking-tight text-zinc-950">{title}</h1>
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className={hideHeading ? "sr-only" : undefined}>
@@ -23,7 +23,7 @@ export function PageHeader({
             {titleBadge}
           </div>
         ) : heading}
-        {subtitle ? <p className="mt-1 text-sm text-white/70">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-1 text-sm font-medium text-zinc-600">{subtitle}</p> : null}
       </div>
       {action}
     </div>

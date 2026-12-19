@@ -7,9 +7,10 @@ import { PageHeader } from "@/components/shared/page-header"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ghostButton, glassPanel, limeButton } from "@/components/shared/glass"
 import { BrandProfileEditor } from "@/features/brand/components/profile-editor"
-import { ProfileSecurity } from "@/features/brand/components/profile-security"
+import { ProfileSecurity } from "@/components/shared/profile-security"
 import { useBrandUI } from "@/features/brand/components/brand-ui-provider"
 import { routes } from "@/config/routes"
+import { ProfilePhoto } from "@/components/shared/profile-photo"
 import { categoryLabel, formatLabel, initials, languageLabels, stageLabel, stateLabel } from "@/lib/profile-labels"
 import type { BrandAccountProfile, BrandAccountResult, BrandData } from "@/features/brand/types"
 
@@ -34,14 +35,12 @@ export function BrandProfileScreen({ data, account, saveProfile, changePassword,
   return (
     <div className="grid gap-4">
       <PageHeader title="Brand profile" subtitle="Manage your brand details and account security." />
-      <section className={`flex flex-wrap items-center gap-4 p-5 ${glassPanel}`}>
-        {account?.logoUrl ? (
-          // The account logo comes from this brand's public Storage bucket.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={account.logoUrl} alt={`${brand.brand_name} logo`} className="size-20 shrink-0 rounded-3xl bg-white/10 object-cover" />
-        ) : (
-          <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-hive-lime text-2xl font-semibold text-zinc-950">{initials(brand.brand_name)}</span>
-        )}
+      <section className={`brand-profile-hero flex flex-wrap items-center gap-4 p-5 ${glassPanel}`}>
+        <ProfilePhoto
+          src={account?.logoUrl}
+          initials={initials(brand.brand_name)}
+          className="size-20 shrink-0 overflow-hidden rounded-full border-[2.5px] border-black bg-white text-2xl font-semibold text-zinc-950"
+        />
         <div className="min-w-0 flex-1">
           <h2 className="break-words text-xl font-semibold">{brand.brand_name}</h2>
           <p className="mt-1 text-sm text-white/75">{categoryLabel(brand.category)} · {location}</p>
@@ -68,7 +67,7 @@ export function BrandProfileScreen({ data, account, saveProfile, changePassword,
                 {account && <Detail label="Website or Instagram · private" value={account.profile.website_or_instagram || "Not provided"} />}
               </dl>
             </section>
-            <section className={`grid gap-4 p-5 ${glassPanel}`}>
+            <section className={`brand-collab-card grid gap-4 p-5 ${glassPanel}`}>
               <h2 className="text-lg font-semibold">Collaboration preferences</h2>
               <dl className="grid gap-4 sm:grid-cols-2">
                 {account && <Detail label="Content formats" value={account.profile.content_types.map(formatLabel).join(", ") || "Not specified"} />}
@@ -79,7 +78,9 @@ export function BrandProfileScreen({ data, account, saveProfile, changePassword,
           </div>
         )}
         <aside className="grid gap-4">
-          {account && changePassword && resendPasswordCode && <ProfileSecurity account={account} changePassword={changePassword} resendCode={resendPasswordCode} />}
+          {account && changePassword && resendPasswordCode && (
+            <ProfileSecurity email={account.email} emailVerified={account.emailVerified} changePassword={changePassword} resendCode={resendPasswordCode} />
+          )}
           <section className={`grid gap-3 p-5 ${glassPanel}`}>
             <h2 className="text-lg font-semibold">Manage your account</h2>
             <Link className={`${ghostButton} justify-start gap-2`} href={href(routes.brandSettings)}><Settings2 size={17} aria-hidden /> Settings</Link>

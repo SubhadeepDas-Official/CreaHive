@@ -1,17 +1,21 @@
 "use client"
 
+/** Password change used by both the creator profile and the brand profile. */
+
 import { useState } from "react"
 import { LockKeyhole } from "lucide-react"
 import { Dialog } from "@/components/shared/dialog"
 import { ghostButton, glassPanel, limeButton } from "@/components/shared/glass"
 import { TextInput } from "@/components/shared/text-input"
 import { AUTH_OTP_LENGTH, AUTH_PASSWORD_MAX, AUTH_PASSWORD_MIN } from "@/features/auth/constants"
-import type { BrandAccountProfile, BrandAccountResult } from "@/features/brand/types"
 
-export function ProfileSecurity({ account, changePassword, resendCode }: {
-  account: BrandAccountProfile
-  changePassword: (input: unknown) => Promise<BrandAccountResult>
-  resendCode: () => Promise<BrandAccountResult>
+type PasswordResult = { ok: true } | { ok: false; message: string; needsCode?: boolean }
+
+export function ProfileSecurity({ email, emailVerified, changePassword, resendCode }: {
+  email: string
+  emailVerified: boolean
+  changePassword: (input: unknown) => Promise<PasswordResult>
+  resendCode: () => Promise<PasswordResult>
 }) {
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
@@ -74,8 +78,8 @@ export function ProfileSecurity({ account, changePassword, resendCode }: {
       <div className="flex items-center gap-2"><LockKeyhole size={18} aria-hidden /><h2 className="text-lg font-semibold">Account security</h2></div>
       <div className="grid gap-1">
         <p className="text-sm font-medium">Sign-in email</p>
-        <p className="break-all text-sm text-white/75">{account.email || "Unavailable"}</p>
-        <p className="text-xs text-white/65">{account.emailVerified ? "Verified email" : "Email verification pending"}</p>
+        <p className="break-all text-sm text-white/75">{email || "Unavailable"}</p>
+        <p className="text-xs text-white/65">{emailVerified ? "Verified email" : "Email verification pending"}</p>
       </div>
       <button type="button" className={`${ghostButton} justify-self-start`} onClick={() => { setSuccess(""); setOpen(true) }}>Change password</button>
       {success && <p role="status" className="text-sm">{success}</p>}

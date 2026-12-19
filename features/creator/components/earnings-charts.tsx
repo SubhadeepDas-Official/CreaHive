@@ -136,16 +136,15 @@ function ChartCard({
   detail?: ReactNode
 }) {
   const shell = tone === "ink" ? inkPanel : glassPanel
+  const swatch = tone === "ink" ? "neo-lilac" : "neo-sage"
   const amount = tone === "ink" ? "text-hive-lime" : ""
   return (
-    <article
-      className={`relative ${detail ? "grid grid-cols-[minmax(0,1fr)_4.5rem] items-start" : "flex items-center"} gap-3 p-4 ${shell}`}
-    >
-      <div className={detail ? "min-w-0" : "w-max max-w-[42%] shrink-0"}>
-        <span className="grid size-8 place-items-center rounded-xl bg-hive-lime text-zinc-950">
+    <article className={`relative grid gap-3 p-4 pr-[6.25rem] ${shell} ${swatch}`}>
+      <div className="min-w-0">
+        <span className="grid size-8 place-items-center rounded-xl border-[2.5px] border-black bg-[#111] text-[#fff] shadow-[2px_2px_0_#fff]">
           {icon}
         </span>
-        <p className="mt-2 text-xs font-medium uppercase tracking-wide opacity-70">
+        <p className="mt-2 text-xs font-bold uppercase tracking-wide text-zinc-950">
           {label}
         </p>
         <p className={`mt-1 text-2xl font-semibold tracking-tight ${amount}`}>
@@ -162,7 +161,7 @@ function ChartCard({
         />
       </div>
       {!detail && (
-        <div className="min-w-0 flex-1 pr-20">
+        <div className="min-w-0">
           <MonthlyAmountChart
             values={months ?? []}
             labels={labels}
@@ -170,16 +169,8 @@ function ChartCard({
           />
         </div>
       )}
-      {detail ? <div className="col-span-2 min-w-0">{detail}</div> : null}
-      <div
-        className={
-          detail
-            ? "col-start-2 row-start-1 h-32 w-[4.5rem]"
-            : "absolute top-[5%] right-4 bottom-[5%] w-[4.5rem]"
-        }
-      >
-        {menu}
-      </div>
+      {detail ? <div className="min-w-0">{detail}</div> : null}
+      <div className="absolute top-4 right-4 bottom-4 w-16">{menu}</div>
     </article>
   )
 }

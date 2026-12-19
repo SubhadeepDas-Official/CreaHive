@@ -2,25 +2,31 @@
 
 import { glassPanel } from "@/components/shared/glass"
 import { PageHeader } from "@/components/shared/page-header"
+import { ProfilePhoto } from "@/components/shared/profile-photo"
 import { StatCard } from "@/components/shared/stat-card"
+import { CreatorProfileAccount } from "@/features/creator/components/profile-account"
 import { PortfolioLinksForm } from "@/features/creator/components/portfolio-links-form"
 import type { CreatorProfileView } from "@/features/creator/types"
 
 export function ProfileScreen({
   profile,
   saveLinks,
+  account,
 }: {
   profile: CreatorProfileView
   saveLinks?: (links: string[]) => Promise<{ ok: boolean; message: string }>
+  account?: { email: string; emailVerified: boolean }
 }) {
   return (
     <div className="grid gap-4">
-      <PageHeader title="Profile" subtitle="This is the public card brands can see." />
+      <PageHeader title="Profile" subtitle="This is the public card brands can see. Account controls stay on this page only." />
       <article className={`grid gap-4 p-5 ${glassPanel}`}>
         <div className="flex items-center gap-4">
-          <span className="grid size-16 place-items-center rounded-3xl bg-hive-lime text-xl font-semibold text-zinc-950">
-            {profile.initials}
-          </span>
+          <ProfilePhoto
+            src={profile.photoUrl}
+            initials={profile.initials}
+            className="size-16 shrink-0 overflow-hidden rounded-full border-[2.5px] border-black bg-white text-xl font-semibold text-zinc-950"
+          />
           <div>
             <h2 className="text-2xl font-semibold">{profile.name}</h2>
             <p className="text-sm text-white/70">
@@ -67,6 +73,7 @@ export function ProfileScreen({
           </ul>
         )}
       </section>
+      {account ? <CreatorProfileAccount email={account.email} emailVerified={account.emailVerified} /> : null}
     </div>
   )
 }

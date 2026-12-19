@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { glassPanel } from "@/components/shared/glass"
 import { BrandMark } from "@/features/landing-page/components/brand-mark"
 import {
   forgotAction,
@@ -14,7 +15,7 @@ import {
   verifyAction,
 } from "@/features/auth/actions"
 import { AccountExistsDialog, InvalidCredentialsDialog, NoAccountDialog } from "@/features/auth/components/account-exists-dialog"
-import { authHover, authOutline, authPrimary } from "@/features/auth/components/auth-button-classes"
+import { authGoogle, authLoginSubmit, authLoginSwitch, authPrimary, authSignupSubmit, authSignupSwitch } from "@/features/auth/components/auth-button-classes"
 import { AuthCodeForm } from "@/features/auth/components/auth-code-form"
 import { EyeIcon, GoogleMark, RolePicker } from "@/features/auth/components/auth-marks"
 import { RippleButton } from "@/components/shared/ripple-button"
@@ -29,7 +30,7 @@ type Mode = "login" | "signup" | "forgot" | "verify" | "reset"
 type Role = "brand" | "creator"
 
 const field =
-  "h-12 w-full rounded-full border border-white/45 bg-transparent px-4 text-[15px] text-white outline-none placeholder:text-white/55 focus:border-white"
+  "h-12 w-full rounded-xl border-[2.5px] border-black bg-white px-4 text-[15px] text-zinc-950 shadow-[3px_3px_0_#111] outline-none placeholder:text-zinc-500"
 
 export function AuthPanel({
   initialMode,
@@ -170,8 +171,8 @@ export function AuthPanel({
           window.history.pushState({ authMode: "signup" }, "", routes.getStarted)
         }}
       />
-      <section className="w-full max-w-[440px] rounded-[28px] border border-white/35 bg-white/15 px-8 py-8 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-xl lg:mr-16">
-      <Link href={routes.home} className="mx-auto flex w-fit brightness-0 invert">
+      <section className={`w-full max-w-[440px] px-8 py-8 lg:mr-16 ${glassPanel} ${mode === "signup" ? "auth-signup-card" : mode === "login" ? "auth-login-card" : ""}`}>
+      <Link href={routes.home} className="mx-auto flex w-fit">
         <BrandMark name="CreaHive" size={36} />
       </Link>
       <h1 className="mt-6 text-center text-[2rem] font-semibold tracking-[-0.03em]">{titleFor(mode)}</h1>
@@ -206,7 +207,7 @@ export function AuthPanel({
             />
             <RippleButton
               type="button"
-              className={`absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full text-white/80 ${authHover}`}
+              className="absolute top-1/2 right-3 grid size-8 -translate-y-1/2 place-items-center rounded-full text-zinc-700"
               aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword((current) => !current)}
             >
@@ -216,15 +217,15 @@ export function AuthPanel({
           {mode === "login" ? (
             <div className="flex items-center justify-between text-sm">
               <label className="flex cursor-pointer items-center gap-2">
-                <input type="checkbox" defaultChecked className="size-4 accent-white" />
+                <input type="checkbox" defaultChecked className="size-4 accent-black" />
                 Remember me
               </label>
-              <RippleButton type="button" className={`rounded-full px-3 py-1 ${authHover}`} onClick={openForgot}>
+              <RippleButton type="button" className="rounded-full px-3 py-1 font-semibold underline" onClick={openForgot}>
                 Forgot password?
               </RippleButton>
             </div>
           ) : null}
-          <RippleButton className={authPrimary} type="submit" disabled={pending}>{mode === "login" ? authCopy.loginSubmit : authCopy.signupSubmit}</RippleButton>
+          <RippleButton className={mode === "login" ? authLoginSubmit : authSignupSubmit} type="submit" disabled={pending}>{mode === "login" ? authCopy.loginSubmit : authCopy.signupSubmit}</RippleButton>
         </form>
       ) : null}
 
@@ -264,13 +265,13 @@ export function AuthPanel({
       {mode === "login" || mode === "signup" ? (
         <>
           <div className="mt-5 flex items-center gap-3 text-sm text-white/70">
-            <span className="h-px flex-1 bg-white/30" />
+            <span className="h-0.5 flex-1 bg-black" />
             Or
-            <span className="h-px flex-1 bg-white/30" />
+            <span className="h-0.5 flex-1 bg-black" />
           </div>
           <form className="mt-4" onSubmit={(event) => submit(event, googleAction)}>
             {mode === "signup" ? <input type="hidden" name="role" value={role ?? ""} /> : null}
-            <RippleButton className={authOutline} type="submit" disabled={pending}>
+            <RippleButton className={authGoogle} type="submit" disabled={pending}>
               <GoogleMark />
               {mode === "signup" ? authCopy.googleSignup : authCopy.google}
             </RippleButton>
@@ -281,7 +282,7 @@ export function AuthPanel({
             </p>
             <RippleButton
               type="button"
-              className={`${authOutline} mt-3 h-11`}
+              className={mode === "login" ? authLoginSwitch : authSignupSwitch}
               onClick={() => setMode(mode === "login" ? "signup" : "login")}
             >
               {mode === "login" ? "Sign up" : "Log in"}

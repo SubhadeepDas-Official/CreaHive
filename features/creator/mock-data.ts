@@ -14,6 +14,7 @@ function isoDays(days: number) {
 
 export const mockCreator: MockCreator = {
   display_name: "Riya S.",
+  photo: "",
   bio: "I film short skincare and beauty videos at home, in Hindi and English.",
   city: "Mumbai",
   state: "maharashtra",

@@ -89,23 +89,30 @@ export function DashboardNav({
             aria-current={active ? "page" : undefined}
             className={linkClass(active, layout)}
           >
-            <span className="relative">
-              <Icon size={18} aria-hidden="true" />
-              {item.icon === "messages" && messageUnread > 0 ? (
-                <span className="absolute -right-1.5 -top-1 size-2 rounded-full bg-hive-lime" />
-              ) : null}
-            </span>
+            <Icon size={18} aria-hidden="true" />
             <span
               className={
-                layout === "bottom" ? "text-[10px] leading-none" : "text-sm"
+                layout === "bottom"
+                  ? "inline-flex items-center gap-1 text-[10px] leading-none"
+                  : "inline-flex items-center gap-2 text-sm"
               }
             >
               {label}
+              {item.icon === "messages" ? <CountBadge count={messageUnread} /> : null}
             </span>
           </Link>
         )
       })}
     </nav>
+  )
+}
+
+function CountBadge({ count }: { count: number }) {
+  if (count <= 0) return null
+  return (
+    <span className="grid min-h-4 min-w-4 place-items-center rounded-md border-2 border-black bg-[#ff5a7a] px-1 text-[10px] font-extrabold leading-none text-zinc-950">
+      {count}
+    </span>
   )
 }
 
@@ -120,7 +127,7 @@ function linkClass(active: boolean, layout: "side" | "bottom") {
       ? "min-w-0 flex-1 flex-col gap-1 px-1 py-2"
       : "gap-3 px-3 py-2.5"
   const color = active
-    ? "bg-hive-lime text-zinc-950"
-    : "text-white/80 hover:bg-white/10"
+    ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[3px_3px_0_#111]"
+    : "border-[2.5px] border-transparent text-zinc-800 hover:border-black hover:bg-[#fff7c2]"
   return `flex items-center rounded-2xl font-medium ${shape} ${color}`
 }

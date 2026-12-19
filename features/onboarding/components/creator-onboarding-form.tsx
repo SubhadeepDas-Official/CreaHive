@@ -15,6 +15,8 @@ import {
   type CreatorDraft,
 } from "@/features/onboarding/creator-draft"
 
+const stepColors = ["onboarding-step-pink", "onboarding-step-orange", "onboarding-step-sky"]
+
 const steps = [
   {
     title: "About you",
@@ -36,21 +38,13 @@ export function CreatorOnboardingForm() {
   const router = useRouter()
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState<CreatorDraft>(emptyCreatorDraft)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [formError, setFormError] = useState("")
+  const [missing, setMissing] = useState<Record<string, string>>({})
   const [photoBusy, setPhotoBusy] = useState(false)
   const [saving, setSaving] = useState(false)
   const current = steps[step] ?? steps[0]
 
   function change(patch: Partial<CreatorDraft>) {
     setDraft((currentDraft) => ({ ...currentDraft, ...patch }))
-    if (!patch.photo_url) return
-    setErrors((current) => {
-      if (!current.photo_url) return current
-      const next = { ...current }
-      delete next.photo_url
-      return next
-    })
   }
 
   async function next() {
@@ -59,16 +53,13 @@ export function CreatorOnboardingForm() {
     try {
       stepErrors = errorsForStep(step, draft)
     } catch {
-      setFormError("Check the fields and press Next again.")
       return
     }
     if (Object.keys(stepErrors).length > 0) {
-      setErrors(stepErrors)
-      setFormError("Fix the fields marked in red, then press Next.")
+      setMissing(stepErrors)
       return
     }
-    setErrors({})
-    setFormError("")
+    setMissing({})
     if (step < steps.length - 1) {
       setStep(step + 1)
       return
@@ -78,9 +69,10 @@ export function CreatorOnboardingForm() {
     setSaving(false)
     if (!result.ok) {
       const fieldErrors = result.fieldErrors ?? {}
-      setErrors(fieldErrors)
-      if (Object.keys(fieldErrors).length > 0) setStep(stepForErrors(fieldErrors))
-      setFormError(result.message)
+      if (Object.keys(fieldErrors).length > 0) {
+        setMissing(fieldErrors)
+        setStep(stepForErrors(fieldErrors))
+      }
       return
     }
     router.push(routes.signedIn)
@@ -94,11 +86,10 @@ export function CreatorOnboardingForm() {
         total={steps.length}
         title={current.title}
         description={current.description}
+        className={stepColors[step] ?? ""}
         busy={photoBusy || saving}
-        notice={formError}
         onBack={() => {
-          setErrors({})
-          setFormError("")
+          setMissing({})
           setStep((value) => Math.max(0, value - 1))
         }}
         onNext={() => {
@@ -106,10 +97,10 @@ export function CreatorOnboardingForm() {
         }}
       >
         {step === 0 ? (
-          <CreatorAboutStep draft={draft} errors={errors} onChange={change} onPhotoBusy={setPhotoBusy} />
+          <CreatorAboutStep draft={draft} missing={missing} onChange={change} onPhotoBusy={setPhotoBusy} />
         ) : null}
-        {step === 1 ? <CreatorContentStep draft={draft} errors={errors} onChange={change} /> : null}
-        {step === 2 ? <CreatorRatesStep draft={draft} errors={errors} onChange={change} /> : null}
+        {step === 1 ? <CreatorContentStep draft={draft} missing={missing} onChange={change} /> : null}
+        {step === 2 ? <CreatorRatesStep draft={draft} missing={missing} onChange={change} /> : null}
       </OnboardingShell>
     </div>
   )

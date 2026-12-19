@@ -57,7 +57,7 @@ export function MonthlyAmountChart({
   return (
     <div
       ref={node}
-      className={`relative w-full text-white/55 ${className}`}
+      className={`relative w-full font-semibold text-zinc-950 ${className}`}
       onPointerMove={(event) =>
         setHover(nearestIndex(event.clientX, event.currentTarget, points))
       }
@@ -96,15 +96,13 @@ export function MonthlyAmountChart({
         ))}
         <path
           d={`${line} L${points.at(-1)?.x ?? left},${floor} L${points[0]?.x ?? left},${floor} Z`}
-          className="text-hive-lime"
-          fill="currentColor"
-          opacity="0.16"
+          fill="#7c5cff"
+          opacity="0.22"
         />
         <path
           d={line}
-          className="text-hive-lime"
           fill="none"
-          stroke="currentColor"
+          stroke="#7c5cff"
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -114,7 +112,7 @@ export function MonthlyAmountChart({
       {parts.map((part) => (
         <span
           key={part}
-          className="absolute -translate-y-1/2 text-[10px]"
+          className="absolute -translate-y-1/2 text-[11px] font-bold text-zinc-950"
           style={{ left: 0, top: `${tickY(part)}%` }}
         >
           {currencyAxis ? formatPaise(top * part) : compactRupees(top * part)}
@@ -123,14 +121,14 @@ export function MonthlyAmountChart({
       {points.map((point, index) => (
         <span
           key={`dot-${point.x}`}
-          className={`absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-hive-lime ${index === focus ? "bg-hive-lime" : "bg-zinc-950"}`}
+          className={`absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black ${index === focus ? "bg-[#ffe14a]" : "bg-[#7c5cff]"}`}
           style={{ left: `${point.x}%`, top: `${point.y}%` }}
         />
       ))}
       {points.map((point, index) => (
         <span
           key={labels[index]}
-          className={`absolute -translate-x-1/2 text-[10px] ${index === focus ? "font-bold text-white underline" : ""}`}
+          className={`absolute -translate-x-1/2 text-[11px] font-bold text-zinc-950 ${index === focus ? "underline" : ""}`}
           style={{
             left: `${point.x}%`,
             bottom: staggerLabels && index % 2 === 0 ? 18 : 0,
@@ -156,7 +154,7 @@ function ChartTip({ point }: { point: PlotPoint }) {
       className="dashboard-overlay pointer-events-none absolute flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold whitespace-nowrap text-white"
       style={{ left: `${point.x}%`, top: `${point.y}%`, transform: shift }}
     >
-      <span className="grid size-3.5 place-items-center rounded-full bg-hive-lime text-zinc-950">
+      <span className="grid size-3.5 place-items-center rounded-full border-2 border-black bg-[#7c5cff] text-white">
         ↑
       </span>
       {formatPaise(point.value)}

@@ -17,7 +17,7 @@ export function PendingEarningsCard({
   return (
     <section
       aria-labelledby="pending-earnings-heading"
-      className={`flex min-w-0 flex-col p-4 ${glassPanel}`}
+      className={`neo-mist flex min-w-0 flex-col p-4 ${glassPanel}`}
     >
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>

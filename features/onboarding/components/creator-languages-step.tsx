@@ -1,7 +1,7 @@
 "use client"
 
 import { languageOptions } from "@/config/profile-options"
-import { FieldMessage } from "@/components/shared/field-message"
+import { MissingMark } from "@/components/shared/required-mark"
 import { MultiSelect } from "@/components/shared/multi-select"
 import { onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
@@ -10,18 +10,20 @@ import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 export function CreatorLanguagesStep({
   draft,
-  errors,
+  missing = {},
   onChange,
 }: {
   draft: CreatorDraft
-  errors: Record<string, string>
+  missing?: Record<string, string>
   onChange: (patch: Partial<CreatorDraft>) => void
 }) {
   return (
     <div>
-      <p className={onboardingLabel}>Languages</p>
+      <p className={onboardingLabel}>
+        Languages
+        <MissingMark missing={missing} field="languages" />
+      </p>
       <MultiSelect options={languageOptions} value={draft.languages} onChange={(languages) => onChange({ languages })} />
-      <FieldMessage message={errors.languages} />
     </div>
   )
 }

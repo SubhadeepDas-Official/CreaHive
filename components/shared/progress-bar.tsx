@@ -24,10 +24,10 @@ export function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={maximum}
         aria-valuenow={current}
-        className="h-2 overflow-hidden rounded-full bg-white/10"
+        className="h-3 overflow-hidden rounded-md border-[2px] border-black bg-zinc-200"
       >
         <div
-          className="h-full rounded-full bg-hive-lime"
+          className="h-full bg-[#ffe14a]"
           style={{ width: `${(current / maximum) * 100}%` }}
         />
       </div>

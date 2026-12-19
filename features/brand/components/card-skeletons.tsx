@@ -40,7 +40,7 @@ export function CreatorCardSkeleton() {
 
 export function CampaignFormSkeleton() {
   return (
-    <SkeletonPanel className="flex h-[90dvh] min-h-[520px] flex-col gap-0 max-w-none px-4 py-3 sm:px-5 lg:max-w-4xl">
+    <SkeletonPanel className="campaign-basics-card flex h-full min-h-0 flex-1 flex-col gap-0 px-4 py-3 sm:px-5">
       <div className="grid shrink-0 gap-2">
         <Bone className="h-4 w-16" />
         <Bone className="h-1 w-full" />
