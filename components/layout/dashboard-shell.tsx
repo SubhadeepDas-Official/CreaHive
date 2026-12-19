@@ -2,20 +2,21 @@
 
 import Image from "next/image"
 import { useMessageUnread } from "@/features/chat/components/unread-provider"
+import { useNotificationUnread } from "@/features/notifications/components/unread-provider"
 import { usePathname } from "next/navigation"
 import { DashboardPrefetch } from "@/components/layout/dashboard-prefetch"
-import { DashboardStars } from "@/components/layout/dashboard-stars"
 import { glassPanel } from "@/components/shared/glass"
 import {
   dashboardLinks,
   dashboardNavigation,
 } from "@/config/dashboard-navigation"
 import { DashboardMenu } from "@/components/layout/dashboard-menu"
+import { ProfilePhoto } from "@/components/shared/profile-photo"
 import { DashboardNav } from "@/components/layout/dashboard-nav"
 import { DemoToastProvider } from "@/components/shared/demo-toast"
 import type { DashboardRole, DashboardShellData } from "@/types/dashboard"
 
-/** Logged-in frame: glass sidebar, phone tab bar, and a dark background. */
+/** Logged-in frame: white page, black-outlined sidebar, and a phone tab bar. */
 
 export function DashboardShell({
   shell,
@@ -31,6 +32,7 @@ export function DashboardShell({
   preview?: boolean
 }) {
   const liveUnread = useMessageUnread()
+  const liveNotes = useNotificationUnread()
   const title = sectionTitle(
     usePathname().replace(/^\/preview\/brand/, "/brand"),
     role
@@ -38,26 +40,24 @@ export function DashboardShell({
   return (
     <DemoToastProvider>
       <div
-        className="relative isolate min-h-dvh overscroll-none bg-black text-white"
+        className="relative isolate min-h-dvh overscroll-none bg-white text-zinc-950"
         style={{
-          backgroundColor: "var(--creator-backdrop, #000)",
+          backgroundColor: "var(--creator-backdrop, #fff)",
           backgroundImage: "none",
         }}
       >
-        <DashboardStars />
         <DashboardPrefetch role={role} preview={preview} />
         <div className="flex min-h-dvh w-full lg:gap-8 lg:py-4 lg:pr-5 lg:pl-5">
           <aside
             className={`sticky top-4 hidden h-[calc(100dvh-2rem)] w-60 shrink-0 flex-col justify-between gap-3 p-4 lg:flex ${glassPanel}`}
           >
-            <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto">
+            <div className="hide-scrollbar min-h-0 flex-1 overflow-y-auto px-1.5 pt-0.5 pb-2">
               <div className="mb-6 flex items-center gap-2 px-1">
                 <Image
                   src="/marketing/brand-mark.png"
                   alt=""
                   width={28}
                   height={28}
-                  className="invert"
                 />
                 <span className="text-lg font-extrabold tracking-tight">
                   CreaHive
@@ -71,15 +71,17 @@ export function DashboardShell({
                 preview={preview}
               />
             </div>
-            <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-white/10 px-3 py-2">
-              <span className="grid size-9 place-items-center rounded-full bg-hive-lime text-xs font-semibold text-zinc-950">
-                {shell.initials}
-              </span>
+            <div className="mx-1.5 mb-1 flex shrink-0 items-center gap-3 rounded-xl border-[2.5px] border-black bg-[#fff36a] px-3 py-2 shadow-[3px_3px_0_#111]">
+              <ProfilePhoto
+                src={shell.photoUrl}
+                initials={shell.initials}
+                className="size-9 shrink-0 overflow-hidden rounded-lg border-[2.5px] border-black bg-white text-xs font-bold text-zinc-950"
+              />
               <span>
-                <span className="block text-sm font-semibold">
+                <span className="block text-sm font-extrabold">
                   {shell.name}
                 </span>
-                <span className="block text-xs text-white/60">
+                <span className="block text-xs font-medium text-zinc-700">
                   {role === "brand" ? "Brand" : "Creator"}
                 </span>
               </span>
@@ -90,13 +92,14 @@ export function DashboardShell({
               <span className="text-base font-extrabold tracking-tight lg:hidden">
                 CreaHive
               </span>
-              <span className="hidden text-sm text-white/70 lg:block">
+              <span className="hidden text-sm font-bold text-zinc-700 lg:block">
                 {title}
               </span>
               <DashboardMenu
                 name={shell.name}
                 initials={shell.initials}
-                unread={shell.notificationUnread}
+                photoUrl={shell.photoUrl}
+                unread={liveNotes ?? shell.notificationUnread}
                 logout={logout}
                 role={role}
                 preview={preview}

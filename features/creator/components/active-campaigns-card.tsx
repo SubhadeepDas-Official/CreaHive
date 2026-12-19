@@ -19,6 +19,7 @@ export function ActiveCampaignsCard({
       count={campaigns.length}
       href={`${routes.creatorCampaigns}?tab=active`}
       numbered
+      className="neo-cream"
       empty={
         <p className="text-sm text-white/70">
           No active campaigns yet. Your enrolled campaigns will appear here.

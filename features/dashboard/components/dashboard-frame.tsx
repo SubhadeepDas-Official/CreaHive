@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation"
 import { routes } from "@/config/routes"
 import { UnreadProvider } from "@/features/chat/components/unread-provider"
+import { NotificationUnreadProvider } from "@/features/notifications/components/unread-provider"
 import { DashboardShell } from "@/components/layout/dashboard-shell"
 import { getDashboardShell } from "@/features/creator/queries"
 import { onboardingCopy } from "@/features/onboarding/constants"
@@ -42,8 +43,12 @@ export async function DashboardFrame({
   const shell =
     role === "brand" ? await getBrandShell() : await getDashboardShell()
   return (
-    <UnreadProvider key={view.userId} enabled={process.env.MESSAGING_ENABLED === "true"} userId={view.userId}><DashboardShell shell={role === "brand" && view.profileName ? { ...shell, name: view.profileName, initials: initials(view.profileName) } : shell} logout={logout} role={role}>
-      {typeof children === "function" ? children(view.userId) : children}
-    </DashboardShell></UnreadProvider>
+    <UnreadProvider key={view.userId} enabled userId={view.userId} initial={shell.messageUnread}>
+      <NotificationUnreadProvider userId={view.userId} initial={shell.notificationUnread}>
+        <DashboardShell shell={role === "brand" && view.profileName ? { ...shell, name: view.profileName, initials: initials(view.profileName) } : shell} logout={logout} role={role}>
+          {typeof children === "function" ? children(view.userId) : children}
+        </DashboardShell>
+      </NotificationUnreadProvider>
+    </UnreadProvider>
   )
 }

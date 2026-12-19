@@ -26,6 +26,7 @@ export function HomeScreen({ home }: { home: CreatorHome }) {
             href={`${routes.creatorCampaigns}?tab=attention`}
             empty={
               <EmptyState
+                className="neo-blush"
                 title="You are caught up"
                 body="Invites and revision requests will show up here."
               />
@@ -68,7 +69,7 @@ export function HomeScreen({ home }: { home: CreatorHome }) {
       />
       <section className="grid items-stretch gap-3 lg:grid-cols-2">
         <article
-          className={`flex h-full min-w-0 flex-col gap-3 p-4 ${glassPanel}`}
+          className={`neo-butter flex h-full min-w-0 flex-col gap-3 p-4 ${glassPanel}`}
         >
           <h2 className="text-lg font-semibold">Recommended</h2>
           {home.recommended.length === 0 ? (
@@ -91,7 +92,7 @@ export function HomeScreen({ home }: { home: CreatorHome }) {
           />
         </article>
         <section
-          className={`grid h-full content-start gap-3 p-4 ${glassPanel}`}
+          className={`neo-peach grid h-full content-start gap-3 p-4 ${glassPanel}`}
         >
           <h2 className="text-lg font-semibold">Recent activity</h2>
           <ol className="grid gap-2">

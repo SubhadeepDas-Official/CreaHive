@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type FormEvent } from "react"
-import { authHover, authPrimary } from "@/features/auth/components/auth-button-classes"
+import { authPrimary } from "@/features/auth/components/auth-button-classes"
 import { OtpBoxes } from "@/features/auth/components/otp-boxes"
 import { RippleButton } from "@/components/shared/ripple-button"
 import { AUTH_RESEND_COOLDOWN_SECONDS, authCopy } from "@/features/auth/constants"
@@ -36,7 +36,7 @@ export function AuthCodeForm({
         <div className="flex items-center justify-center gap-3">
           <RippleButton
             type="button"
-            className={`rounded-full px-3 py-1 text-sm font-medium text-white disabled:opacity-50 ${authHover}`}
+            className="rounded-full px-3 py-1 text-sm font-semibold underline disabled:opacity-50"
             disabled={pending || remaining > 0}
             onClick={() => {
               restart()

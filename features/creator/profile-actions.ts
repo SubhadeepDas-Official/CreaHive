@@ -7,6 +7,7 @@ import { z } from "zod"
 import { socialPortfolioMessage } from "@/config/blocked-portfolio-hosts"
 import { routes } from "@/config/routes"
 import { campaignSession } from "@/features/campaigns/session"
+import { updateAccountPassword } from "@/features/account/settings-actions"
 import { portfolioLinkSchema } from "@/features/onboarding/schema-fields"
 
 const linksSchema = z.array(portfolioLinkSchema).min(1).max(5)
@@ -30,4 +31,16 @@ export async function savePortfolioLinks(links: unknown) {
   revalidatePath(routes.creatorProfile)
   revalidatePath(routes.brandExplore)
   return { ok: true as const, message: "Sample links saved." }
+}
+
+/** Brand password form sends `password`. The shared updater expects `next`. */
+export async function changeCreatorPassword(input: unknown) {
+  if (!input || typeof input !== "object") return updateAccountPassword(input)
+  const body = input as Record<string, unknown>
+  return updateAccountPassword({
+    current: body.current,
+    next: body.password,
+    confirm: body.confirm,
+    ...(typeof body.code === "string" && body.code ? { code: body.code } : {}),
+  })
 }

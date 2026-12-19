@@ -1,30 +1,29 @@
-/** Shared dark appearance for the loader and the signed-in dashboard. */
+/** Page wash behind the neo-brutal dashboards. Auth stays pure white. */
 import type { CSSProperties, ReactNode } from "react"
 
-const backdrop = "#000"
+const pureWhite = "#ffffff"
 
-/** Mount above Suspense so the dark background is there while authentication is pending. */
-export function DashboardThemeSurface({ children }: { children: ReactNode }) {
+/** Off-white page behind every creator and brand screen. */
+export const dashboardOffWhite = "#f6f4f0"
+
+/** Mount above Suspense so the page color is there while authentication is pending. */
+export function DashboardThemeSurface({
+  children,
+  backdrop = pureWhite,
+}: {
+  children: ReactNode
+  backdrop?: string
+}) {
   const style = {
     "--creator-backdrop": backdrop,
-    "--creator-skeleton-fill": "rgb(255 255 255 / 0.1)",
+    "--creator-skeleton-fill": "#e4e4e7",
     backgroundColor: backdrop,
+    color: "#171717",
   } as CSSProperties
   return (
-    <div data-theme="dark" style={style}>
+    <div data-theme="brutal" style={style}>
       <style>{`
-        html,body{background:${backdrop};color-scheme:dark;overscroll-behavior:none}
-        /* Minimal frost keeps the starfield visible through dark dashboard cards. */
-        [data-theme="dark"] .dashboard-glass {
-          background-color: rgb(255 255 255 / 0.04);
-          -webkit-backdrop-filter: blur(0.6px);
-          backdrop-filter: blur(0.6px);
-        }
-        [data-theme="dark"] .dashboard-ink {
-          background-color: rgb(9 9 11 / 0.2);
-          -webkit-backdrop-filter: blur(0.6px);
-          backdrop-filter: blur(0.6px);
-        }
+        html,body{background:${backdrop};color-scheme:light;overscroll-behavior:none}
       `}</style>
       {children}
     </div>

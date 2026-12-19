@@ -19,11 +19,11 @@ export function BrandPreviewShell({
   return (
     <DashboardShell shell={shell} role="brand" preview logout={async () => {}}>
       <BrandUIProvider initialSaved={saved} storageScope="preview" preview>
-        <aside className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-hive-lime/25 bg-hive-lime/10 p-3 text-xs">
+        <aside className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border-[2.5px] border-black bg-[#fff7c2] p-3 text-xs font-semibold text-zinc-950 shadow-[3px_3px_0_#111]">
           <p>Development mock preview · no account or data changes</p>
           <Link
             href={routes.creator}
-            className="font-semibold text-hive-lime underline"
+            className="font-extrabold text-zinc-950 underline"
           >
             Open creator view
           </Link>

@@ -10,6 +10,7 @@ export function MultiSelect({
   value,
   max,
   fill,
+  spread = false,
   size = "sm",
   onChange,
 }: {
@@ -18,6 +19,8 @@ export function MultiSelect({
   max?: number
   /** Stretch the rows so the group fills its space. Each pill stays as wide as its label. */
   fill?: boolean
+  /** Spread the pills down through the leftover height of the section. */
+  spread?: boolean
   /** sm is the compact pill. md is a little taller, still only as wide as the word. */
   size?: "sm" | "md"
   onChange: (value: string[]) => void
@@ -38,19 +41,20 @@ export function MultiSelect({
     onChange([...value, id])
   }
 
-  const shape =
-    size === "md"
+  const shape = spread
+    ? "inline-flex h-10 w-fit shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3.5 text-sm"
+    : size === "md"
       ? "inline-flex w-fit shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-[0.79rem] py-[0.45rem] text-[0.79rem]"
       : "inline-flex w-fit shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs"
 
   return (
-    <div className={fill ? "flex min-h-0 flex-1 flex-col" : undefined}>
-      <div className={size === "md" ? "flex flex-wrap gap-[0.45rem]" : "flex flex-wrap gap-1"}>
+    <div className={fill || spread ? "flex h-full min-h-0 flex-1 flex-col" : undefined}>
+      <div className={spread ? "flex h-full min-h-0 flex-1 flex-wrap content-evenly gap-x-2 gap-y-3" : size === "md" ? "flex flex-wrap gap-[0.45rem]" : "flex flex-wrap gap-1"}>
         {options.map((option) => {
           const selected = value.includes(option.id)
           const tone = selected
-            ? "border-hive-lime bg-hive-lime/15 text-white"
-            : "border-white/35 bg-white/5 text-white/80"
+            ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[2px_2px_0_#111]"
+            : "border-[2.5px] border-black bg-white text-zinc-800"
           return (
             <button
               key={option.id}

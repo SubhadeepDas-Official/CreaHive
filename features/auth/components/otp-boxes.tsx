@@ -6,7 +6,7 @@ import { AUTH_OTP_LENGTH } from "@/features/auth/constants"
 /** Six single-digit boxes. Typing, paste, and autofill fill them in order. */
 
 const boxClass =
-  "h-12 w-9 shrink-0 rounded-xl border border-white/45 bg-transparent text-center text-xl text-white outline-none focus:border-white sm:w-12"
+  "h-12 w-9 shrink-0 rounded-xl border-[2.5px] border-black bg-white text-center text-xl text-zinc-950 shadow-[2px_2px_0_#111] outline-none sm:w-12"
 
 /** Six digit boxes plus a hidden field named `name` with the joined code. */
 export function OtpBoxes({ name, autoFocus }: { name: string; autoFocus?: boolean }) {

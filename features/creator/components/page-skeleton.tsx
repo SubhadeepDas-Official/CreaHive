@@ -16,9 +16,12 @@ function MessagesSkeleton() {
 
 function ProfileSkeleton() {
   return <>
-    <div className={`grid gap-4 p-5 ${glassPanel}`}><div className="flex items-center gap-4"><Bone className="size-16 shrink-0 rounded-3xl" /><div className="grid gap-1"><Bone className="h-8 w-40" /><Bone className="h-5 w-32" /></div></div><Bone className="h-12 w-full sm:h-6" /><Bone className="h-6 w-40 rounded-full" /></div>
+    <div className={`grid gap-4 p-5 ${glassPanel}`}><div className="flex items-center gap-4"><Bone className="size-16 shrink-0 rounded-full" /><div className="grid gap-1"><Bone className="h-8 w-40" /><Bone className="h-5 w-32" /></div></div><Bone className="h-12 w-full sm:h-6" /><Bone className="h-6 w-40 rounded-full" /></div>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{Array.from({ length: 4 }, (_, i) => <SkeletonStat key={i} hint={i === 3} />)}</div>
     <div className={`grid gap-2 p-4 ${glassPanel}`}><Bone className="h-5 w-48" /><Bone className="h-5 w-64" /><Bone className="h-5 w-20" /><Bone className="h-5 w-56" /><Bone className="h-5 w-56" /></div>
+    <SkeletonPanel><Bone className="h-7 w-40" /><Bone className="h-5 w-48" /><Bone className="h-4 w-28" /><Bone className="h-11 w-40 rounded-full" /></SkeletonPanel>
+    <SkeletonPanel><Bone className="h-7 w-48" /><Bone className="h-11 rounded-full" /><Bone className="h-11 rounded-full" /></SkeletonPanel>
+    <SkeletonPanel><Bone className="h-7 w-36" /><Bone className="h-5 w-72" /><Bone className="h-11 rounded-full" /><Bone className="h-11 w-36 rounded-full" /></SkeletonPanel>
   </>
 }
 
@@ -36,10 +39,28 @@ function EarningsSkeleton() {
 
 function SettingsSkeleton() {
   return <>
-    <SkeletonPanel><Bone className="h-7 w-36" />{Array.from({ length: 4 }, (_, i) => <Bone key={i} className="h-11 rounded-full" />)}</SkeletonPanel>
-    <SkeletonPayout />
-    <SkeletonPanel><Bone className="h-7 w-44" />{Array.from({ length: 4 }, (_, i) => <Bone key={i} className="h-11 rounded-full" />)}</SkeletonPanel>
-    <SkeletonPanel><Bone className="h-7 w-36" /><Bone className="h-10 w-72 sm:h-5" /><Bone className="h-11 rounded-full" /><Bone className="h-11 rounded-full" /></SkeletonPanel>
+    <div className="grid items-start gap-4 md:grid-cols-2">
+      <SkeletonPanel>
+        <Bone className="h-7 w-36" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 w-40 rounded-full" />
+      </SkeletonPanel>
+      <SkeletonPanel className="settings-password-card">
+        <Bone className="h-7 w-44" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 rounded-full" />
+        <Bone className="h-11 w-40 rounded-full" />
+      </SkeletonPanel>
+    </div>
+    <SkeletonPanel>
+      <Bone className="h-7 w-36" />
+      <Bone className="h-5 w-72" />
+      <Bone className="h-11 rounded-full" />
+      <Bone className="h-11 w-36 rounded-full" />
+    </SkeletonPanel>
   </>
 }
 

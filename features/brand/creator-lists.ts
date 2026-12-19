@@ -30,7 +30,14 @@ export function launchMonthLabel(value: string) {
   return `${MONTH_LABELS[Number(month) - 1]} ${year}`
 }
 export function applyCreatorList(values: CreateCampaignInput, list: CreatorList, availableCount: number): CreateCampaignInput {
-  return { ...values, title: list.name, brief: list.details, spots_total: Math.min(campaignFieldLimits.spots, Math.max(1, availableCount)) }
+  const notes = list.details.trim()
+  return {
+    ...values,
+    title: list.name,
+    // An empty list note must not wipe a brief the brand already wrote.
+    brief: notes || values.brief,
+    spots_total: Math.min(campaignFieldLimits.spots, Math.max(1, availableCount)),
+  }
 }
 
 /** Merge a confirmed batch against current members without touching other lists. */

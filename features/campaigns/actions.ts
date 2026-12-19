@@ -1,9 +1,7 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
 import { z } from "zod"
 import { paymentsOffMessage } from "@/config/payments"
-import { routes } from "@/config/routes"
 import { paymentsEnabled } from "@/server/app-settings"
 import { campaignPayPaise, createCampaignSchema } from "@/features/campaigns/campaign-schema"
 import { publicDatabaseError } from "@/features/campaigns/public-error"
@@ -44,7 +42,6 @@ export async function saveCampaignDraft(input: unknown, campaignId?: string): Pr
     ? await session.db.from("campaigns").update(row).eq("id", campaignId).eq("brand_id", session.userId).select("id").maybeSingle()
     : await session.db.from("campaigns").insert({ ...row, brand_id: session.userId }).select("id").single()
   if (write.error || !write.data) return { ok: false, message: publicDatabaseError(write.error?.message ?? "That draft could not be saved.") }
-  revalidatePath(routes.brand, "layout")
   return { ok: true, message: "Draft saved.", id: write.data.id }
 }
 
@@ -179,7 +176,5 @@ async function run(name: "publish_campaign" | "close_campaign" | "invite_to_camp
   if (!session) return { ok: false, message: "Sign in to update this campaign." }
   const { error } = await session.db.rpc(name, args)
   if (error) return { ok: false, message: publicDatabaseError(error.message) }
-  revalidatePath(routes.brand, "layout")
-  revalidatePath(routes.creator, "layout")
   return { ok: true, message: success }
 }

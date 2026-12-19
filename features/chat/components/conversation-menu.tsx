@@ -19,8 +19,8 @@ export function ConversationMenu({ item, muted, header = false, onAction, onMute
       <button type="button" role="menuitem" onClick={() => { close(); onMute() }}>{muted ? "Unmute" : "Mute"}</button>
       <hr className="my-1 border-current/15" />
       <button type="button" role="menuitem" onClick={() => { close(); onInfo() }}>{item.kind === "group" ? "Group info" : "Contact info"}</button>
-      <button type="button" role="menuitem" onClick={() => { close(); onAction("clear") }}>Clear chat</button>
-      <button type="button" role="menuitem" onClick={() => { close(); onAction("delete") }}>Delete chat</button>
+      <button type="button" role="menuitem" className="chat-menu-danger" onClick={() => { close(); onAction("clear") }}>Clear chat</button>
+      <button type="button" role="menuitem" className="chat-menu-danger" onClick={() => { close(); onAction("delete") }}>Delete chat</button>
     </div>}
   </DisclosurePopover>
 }

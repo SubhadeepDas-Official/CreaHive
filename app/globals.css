@@ -223,6 +223,19 @@
   background: none;
 }
 
+/* Same wash, grid, and crossings as the landing hero, scoped to the auth page. */
+.auth-hero-backdrop {
+  --hero-grid: 56px;
+  background-color: #fcfbfe;
+  background-image:
+    radial-gradient(ellipse 58% 72% at 4% 42%, rgba(255, 224, 196, 0.95), transparent 62%),
+    radial-gradient(ellipse 62% 78% at 98% 40%, rgba(214, 186, 255, 0.85), transparent 64%),
+    radial-gradient(ellipse 36% 42% at 72% 88%, rgba(230, 210, 255, 0.55), transparent 70%),
+    linear-gradient(to right, rgba(90, 70, 60, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 70, 60, 0.09) 1px, transparent 1px);
+  background-size: auto, auto, auto, var(--hero-grid) var(--hero-grid), var(--hero-grid) var(--hero-grid);
+}
+
 .hero-plus {
   left: calc(var(--plus-col) * var(--hero-grid));
   top: calc(var(--plus-row) * var(--hero-grid));
@@ -297,24 +310,26 @@
   }
 }
 
-/* Creator shell bars. The dashboard is dark only. */
+/* Creator and brand dashboards. White page, thick black edges, hard offset shadows. */
 .creator-topbar {
-  background-color: rgb(0 0 0 / 0.2);
+  border: 2.5px solid #111;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 4px 4px 0 #111;
 }
 
 .creator-tabbar {
-  border-color: rgb(255 255 255 / 0.2);
-  background-color: rgb(9 9 11 / 0.8);
+  border-top: 2.5px solid #111;
+  background-color: #fff;
 }
 
 @media (min-width: 64rem) {
   .creator-topbar {
-    border-radius: 28px;
-    background-color: rgb(255 255 255 / 0.1);
+    border-radius: 16px;
   }
 }
 
-/* Auth notices, dashboard dialogs and popovers share one frosted glass surface. */
+/* Auth notices stay frosted. Inside the dashboard this becomes a sticker. */
 .dashboard-overlay {
   --frosted-background: rgb(255 255 255 / 0.15);
   --frosted-blur: 24px;
@@ -328,7 +343,153 @@
 }
 
 .dashboard-overlay::backdrop {
-  background-color: rgb(0 0 0 / 0.55);
+  background-color: rgb(0 0 0 / 0.45);
+}
+
+[data-theme="brutal"] {
+  color: #171717;
+  color-scheme: light;
+}
+
+[data-theme="brutal"] .dashboard-glass,
+[data-theme="brutal"] .dashboard-ink {
+  border: 2.5px solid #111;
+  border-radius: 18px;
+  background-color: #fff;
+  color: #171717;
+  box-shadow: 5px 5px 0 #111;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="brutal"] .dashboard-ink {
+  background-color: #c9b6ff;
+}
+
+[data-theme="brutal"] .dashboard-overlay {
+  --frosted-background: #fff;
+  --frosted-blur: 0px;
+  --frosted-border: #111;
+  --frosted-shadow: 5px 5px 0 #111;
+  border: 2.5px solid #111;
+  border-radius: 18px;
+  background-color: #fff;
+  color: #171717;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="brutal"] [class*="text-white"] {
+  color: #171717;
+}
+
+[data-theme="brutal"] [class*="text-white/"] {
+  color: #171717;
+}
+
+[data-theme="brutal"] [class*="text-rose-200"],
+[data-theme="brutal"] [class*="text-red-200"] {
+  color: #be123c;
+}
+
+[data-theme="brutal"] [class*="text-amber-200"] {
+  color: #92400e;
+}
+
+[data-theme="brutal"] [class*="text-emerald-200"] {
+  color: #047857;
+}
+
+[data-theme="brutal"] [class*="text-hive-lime"] {
+  color: #171717;
+}
+
+[data-theme="brutal"] [class*="placeholder:text-white"]::placeholder {
+  color: #71717a;
+}
+
+[data-theme="brutal"] [class*="bg-white/"] {
+  background-color: #f4f4f5;
+}
+
+/* A lone glass card, such as login or onboarding, stays white. List cards keep their own colors. */
+[data-theme="brutal"] .dashboard-glass[class*="bg-white/"] {
+  background-color: #fff;
+}
+
+[data-theme="brutal"] .dashboard-glass.auth-login-card { background-color: #c4b5fd !important; }
+[data-theme="brutal"] .dashboard-glass.auth-signup-card { background-color: #c6f135 !important; }
+[data-theme="brutal"] .dashboard-glass.onboarding-step-pink { background-color: #ff9ec8 !important; }
+[data-theme="brutal"] .dashboard-glass.onboarding-step-orange { background-color: #ff8f6b !important; }
+[data-theme="brutal"] .dashboard-glass.onboarding-step-sky { background-color: #7fd4ff !important; }
+
+/* Cards in the same list take turns through eight settled fills. */
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 1) { background-color: #fffdf6; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 2) { background-color: #ffe14a; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 3) { background-color: #ff8f6b; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 4) { background-color: #6ef0c2; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 5) { background-color: #ff9ec8; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 6) { background-color: #c9b6ff; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 7) { background-color: #7fd4ff; }
+[data-theme="brutal"] :is(.grid, ul, ol) > .dashboard-glass:nth-child(8n + 8) { background-color: #e4ff8a; }
+[data-theme="brutal"] aside.dashboard-glass { background-color: #fff; }
+
+[data-theme="brutal"] [class*="hover:bg-white"]:hover {
+  background-color: #fff7c2;
+}
+
+[data-theme="brutal"] [class*="bg-zinc-950"] {
+  background-color: #c9b6ff;
+  color: #171717;
+}
+
+/* Icon chips were one neon green. A black sticker reads on every card color. */
+[data-theme="brutal"] :is(span, li)[class*="bg-hive-lime"] {
+  background-color: #111;
+  color: #fff;
+  border: 2px solid #111;
+}
+
+[data-theme="brutal"] [class*="border-white"] {
+  border-color: #111;
+}
+
+[data-theme="brutal"] :is(a, button)[class*="bg-hive-lime"] {
+  border: 2.5px solid #111;
+  border-radius: 12px;
+  background-color: #ffe14a;
+  color: #171717;
+  box-shadow: 3px 3px 0 #111;
+}
+
+[data-theme="brutal"] :is(a, button)[class*="border-white"]:not(.dashboard-glass) {
+  border: 2.5px solid #111;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #171717;
+  box-shadow: 3px 3px 0 #111;
+}
+
+[data-theme="brutal"] :is(a, button)[class*="bg-hive-lime"]:active,
+[data-theme="brutal"] :is(a, button)[class*="border-white"]:not(.dashboard-glass):active,
+[data-theme="brutal"] button.settings-delete-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111;
+}
+
+
+[data-theme="brutal"] :is(input, textarea, select)[class*="border-white"],
+[data-theme="brutal"] :is(input, textarea, select)[class*="bg-white"] {
+  border: 2.5px solid #111;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #171717;
+  box-shadow: 3px 3px 0 #111;
+}
+
+[data-theme="brutal"] h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 /* Reference-style inbox. */
@@ -470,7 +631,99 @@
 .chat-message:has(.chat-audio-file) { width: min(340px, 88%); }
 .chat-message-content:has(> .chat-audio-file) { flex: 1; }
 
-/* Inbox uses the same frosted surface as creator-list dialogs. */
+/* Inbox uses the same sticker surface as the other dashboard cards. */
+[data-theme="brutal"] .messaging-workspace {
+  --chat-bg: #fff;
+  --chat-soft: #f4f4f5;
+  --chat-border: #111;
+  --chat-text: #171717;
+  --chat-muted: #52525b;
+  --chat-selected: #fff36a;
+  border: 2.5px solid #111;
+  border-radius: 18px;
+  background: #fff;
+  color: #171717;
+  box-shadow: 6px 6px 0 #111;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="brutal"] .messaging-workspace .inbox-panel {
+  background-color: #fff4b8;
+}
+[data-theme="brutal"] .messaging-workspace .inbox-conversations {
+  display: grid;
+  gap: 8px;
+}
+[data-theme="brutal"] .messaging-workspace .inbox-row {
+  border: 2px solid #111;
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 12px;
+  box-shadow: 2px 2px 0 #111;
+}
+[data-theme="brutal"] .messaging-workspace .inbox-row-selected {
+  background: #ffe14a;
+  box-shadow: 3px 3px 0 #111;
+}
+[data-theme="brutal"] .messaging-workspace .inbox-row-selected::before {
+  display: none;
+}
+[data-theme="brutal"] .messaging-workspace .conversation-panel {
+  background-color: #f3e8ff;
+}
+[data-theme="brutal"] .messaging-workspace .chat-voice,
+[data-theme="brutal"] .messaging-workspace .voice-waveform,
+[data-theme="brutal"] .messaging-workspace .chat-send {
+  color: #171717;
+}
+[data-theme="brutal"] .messaging-workspace .chat-search,
+[data-theme="brutal"] .messaging-workspace .chat-composer,
+[data-theme="brutal"] .messaging-workspace .chat-bubble,
+[data-theme="brutal"] .messaging-workspace .chat-file,
+[data-theme="brutal"] .messaging-workspace .chat-voice {
+  border: 2px solid #111;
+  background-color: #fff;
+  box-shadow: 3px 3px 0 #111;
+}
+
+[data-theme="brutal"] .messaging-workspace .chat-bubble-own {
+  background-color: #7dffe0;
+  color: #171717;
+}
+
+[data-theme="brutal"] .dashboard-overlay:has(.chat-menu-items) {
+  padding: 8px;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #111;
+}
+[data-theme="brutal"] .chat-menu-items {
+  margin: 0;
+  gap: 4px;
+}
+[data-theme="brutal"] .chat-menu-items [role="menuitem"] {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #171717;
+}
+[data-theme="brutal"] .chat-menu-items [role="menuitem"]:hover,
+[data-theme="brutal"] .chat-menu-items [role="menuitem"]:focus-visible {
+  background: #ffe14a;
+  border-color: #111;
+  box-shadow: 2px 2px 0 #111;
+  outline: none;
+}
+[data-theme="brutal"] .chat-menu-items .chat-menu-danger:hover,
+[data-theme="brutal"] .chat-menu-items .chat-menu-danger:focus-visible {
+  background: #ff5a7a;
+}
+[data-theme="brutal"] .chat-menu-items hr {
+  border: 0;
+  border-top: 2.5px solid #111;
+  margin: 4px 6px;
+}
+
 .messaging-workspace.dashboard-overlay {
   background-color: var(--frosted-background);
   border-color: var(--frosted-border);
@@ -479,29 +732,6 @@
   box-shadow: var(--frosted-shadow);
 }
 
-/* The popup picks up blurred lime accents from the page beneath it.
-   Give the inbox that same soft lighting over the mostly black starfield. */
-[data-theme="dark"] .messaging-workspace.dashboard-overlay {
-  background-image:
-    radial-gradient(ellipse 20rem 11rem at 41% 4%, rgb(198 241 53 / .20), transparent 76%),
-    radial-gradient(ellipse 13rem 19rem at 0% 27%, rgb(198 241 53 / .16), transparent 78%),
-    radial-gradient(ellipse 32rem 15rem at 18% 100%, rgb(255 255 255 / .08), transparent 82%),
-    linear-gradient(150deg, rgb(255 255 255 / .045), transparent 44%, rgb(0 0 0 / .16));
-}
-
-[data-theme="dark"] .messaging-workspace .chat-search,
-[data-theme="dark"] .messaging-workspace .chat-composer {
-  background-color: rgb(255 255 255 / .055);
-}
-
-@media (max-width: 767px) {
-  [data-theme="dark"] .messaging-workspace.dashboard-overlay {
-    background-image:
-      radial-gradient(ellipse 12rem 10rem at 40% 3%, rgb(198 241 53 / .19), transparent 80%),
-      radial-gradient(ellipse 10rem 15rem at 0% 32%, rgb(198 241 53 / .13), transparent 80%),
-      radial-gradient(ellipse 16rem 14rem at 18% 100%, rgb(255 255 255 / .08), transparent 82%);
-  }
-}
 .chat-account-avatar { position: relative; flex-shrink: 0; border-radius: 50%; }
 .chat-connection-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; bottom: 0; right: 0; border: 2px solid var(--chat-text); }
 .chat-connection-dot.is-connected { background: #22c55e; }
@@ -511,3 +741,61 @@
 .chat-menu-items { display: grid; margin: -8px; }
 .chat-menu-items [role="menuitem"] { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; min-height: 40px; }
 .chat-menu-items [role="menuitem"]:hover, .chat-menu-items [role="menuitem"]:focus-visible { background: rgb(255 255 255 / .12); outline: none; }
+
+/* Direct list cards keep their own fill. A parent color must not cover the whole row. */
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 1) { background-color: #fffdf6 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 2) { background-color: #ffe14a !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 3) { background-color: #ff8f6b !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 4) { background-color: #6ef0c2 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 5) { background-color: #ff9ec8 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 6) { background-color: #c9b6ff !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 7) { background-color: #7fd4ff !important; }
+[data-theme="brutal"] .grid > .dashboard-glass:nth-child(8n + 8) { background-color: #e4ff8a !important; }
+
+[data-theme="brutal"] aside.dashboard-glass { background-color: #fff !important; }
+[data-theme="brutal"] fieldset.dashboard-glass { background-color: #ff9ec8 !important; }
+
+/* Homepage neighbors are set by hand so the first card of every row is not the same fill. */
+[data-theme="brutal"] .grid > .dashboard-glass.neo-cream { background-color: #ffe566 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-mist { background-color: #7ecbff !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-blush { background-color: #ff8fb8 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-sage { background-color: #5eecc8 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-lilac { background-color: #c4a6ff !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-butter { background-color: #ffc44d !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.neo-peach { background-color: #ff8a5c !important; }
+[data-theme="brutal"] .neo-lilac { background-color: #c4a6ff !important; }
+[data-theme="brutal"] .neo-blush { background-color: #ff8fb8 !important; }
+[data-theme="brutal"] .dashboard-glass.grid > .dashboard-glass:nth-child(n) { background-color: #fffdf6 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.settings-password-card:nth-child(n) { background-color: #7fd4ff !important; }
+[data-theme="brutal"] .dashboard-glass.onboarding-step-purple { background-color: #c4b5fd !important; }
+[data-theme="brutal"] .dashboard-glass.onboarding-step-turquoise { background-color: #2ed3c7 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.brand-profile-hero:nth-child(n) { background-color: #7fd4ff !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.brand-collab-card:nth-child(n) { background-color: #c6f135 !important; }
+[data-theme="brutal"] .grid > .dashboard-glass.creator-card-fill:nth-child(n) { background-color: var(--card-fill, #fffdf6) !important; }
+[data-theme="brutal"] .dashboard-glass.campaign-list-card { background-color: #c4b5fd !important; }
+[data-theme="brutal"] .dashboard-glass.campaign-basics-card { background-color: #c6f135 !important; }
+[data-theme="brutal"] .dashboard-glass.campaign-audience-card { background-color: #ff9ec8 !important; }
+[data-theme="brutal"] .dashboard-glass.campaign-timeline-card { background-color: #2ed3c7 !important; }
+
+/* Anything you can click in the creator and brand dashboards uses a pointer. */
+[data-theme="brutal"] :is(
+  a[href],
+  button:not(:disabled),
+  summary,
+  label,
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  [role="button"],
+  [role="link"],
+  [role="menuitem"],
+  [role="tab"],
+  [role="option"]
+) {
+  cursor: pointer;
+}
+[data-theme="brutal"] :is(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}

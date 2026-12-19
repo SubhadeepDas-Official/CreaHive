@@ -73,36 +73,36 @@ export function CampaignOverview({
         </div>
       )}
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <section className={`grid gap-4 p-5 ${glassPanel}`}>
-          <div>
+        <section className={`grid min-w-0 gap-4 overflow-hidden p-5 ${glassPanel}`}>
+          <div className="min-w-0">
             <h2 className="text-lg font-semibold">Brief</h2>
-            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-white/80">
+            <p className="mt-2 [overflow-wrap:anywhere] whitespace-pre-line text-sm leading-6 text-white/80">
               {campaign.brief}
             </p>
           </div>
-          <div>
+          <div className="min-w-0">
             <h3 className="font-semibold">Deliverables</h3>
-            <p className="mt-2 text-sm leading-6 text-white/80">
+            <p className="mt-2 [overflow-wrap:anywhere] whitespace-pre-line text-sm leading-6 text-white/80">
               {campaign.deliverables}
             </p>
           </div>
           {campaign.dos_and_donts && (
-            <div>
+            <div className="min-w-0">
               <h3 className="font-semibold">Do&apos;s and don&apos;ts</h3>
-              <p className="mt-2 text-sm leading-6 text-white/80">
+              <p className="mt-2 [overflow-wrap:anywhere] whitespace-pre-line text-sm leading-6 text-white/80">
                 {campaign.dos_and_donts}
               </p>
             </div>
           )}
-          <p className="text-sm text-white/65">
+          <p className="min-w-0 [overflow-wrap:anywhere] text-sm text-white/65">
             Usage rights · {usageLabel(campaign.usage_rights)}
           </p>
         </section>
-        <section className={`grid gap-3 p-5 ${glassPanel}`}>
+        <section className={`grid min-w-0 gap-3 overflow-hidden p-5 ${glassPanel}`}>
           <h2 className="text-lg font-semibold">Requirements and rules</h2>
-          <ul className="grid gap-2 text-sm text-white/75">
+          <ul className="grid min-w-0 gap-2 text-sm text-white/75">
             {requirementLines(campaign).map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line} className="min-w-0 [overflow-wrap:anywhere]">{line}</li>
             ))}
           </ul>
         </section>

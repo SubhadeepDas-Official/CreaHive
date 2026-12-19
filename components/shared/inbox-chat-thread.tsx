@@ -15,11 +15,27 @@ export function InboxChatThread({ messages, viewer = "brand", canReply, replyNot
   const [reactionId, setReactionId] = useState<string | null>(null)
   const visible = messages.filter(message => `${message.body} ${message.attachment?.kind === "document" ? message.attachment.name : ""} ${message.files?.map(file => file.name).join(" ") ?? ""}`.toLowerCase().includes(query.toLowerCase()))
   const latest = messages.reduce((seq, message) => Math.max(seq, message.seq ?? 0), 0)
+  function highestVisibleSeq() {
+    const element = scroll.current
+    if (!element) return 0
+    const box = element.getBoundingClientRect()
+    let max = 0
+    for (const node of element.querySelectorAll<HTMLElement>("[data-seq]")) {
+      const seq = Number(node.dataset.seq)
+      if (!seq) continue
+      const rect = node.getBoundingClientRect()
+      if (rect.bottom > box.top + 4 && rect.top < box.bottom - 4) max = Math.max(max, seq)
+    }
+    return max
+  }
   function reportRead() {
     const element = scroll.current
     if (!element || query) return
     atBottom.current = element.scrollHeight - element.scrollTop - element.clientHeight < 40
-    if (atBottom.current && !document.hidden && latest) onRead?.(latest)
+    if (document.hidden) return
+    const seq = highestVisibleSeq()
+    if (seq) onRead?.(seq)
+    else if (atBottom.current && latest) onRead?.(latest)
   }
   const ownPending = !!messages.at(-1)?.own && messages.at(-1)?.state === "sending"
   useEffect(() => {
@@ -41,7 +57,7 @@ export function InboxChatThread({ messages, viewer = "brand", canReply, replyNot
       {!loading && !visible.length && <li className="chat-empty">{query ? "No messages match your search." : "Start the conversation with your first message."}</li>}
       {visible.map(message => {
         const own = message.own ?? message.from === viewer
-        return <li key={message.id} className={`chat-message ${own ? "chat-message-own" : ""}`}>
+        return <li key={message.id} data-seq={message.seq || undefined} className={`chat-message ${own ? "chat-message-own" : ""}`}>
           {!own && <ChatAvatar name={message.sender?.name ?? "Creator"} photo={message.sender?.photo} small />}
           <div className="chat-message-content">
             {!own && <p className="chat-sender">{message.sender?.name ?? "Creator"}</p>}

@@ -65,6 +65,7 @@ export function mapShell(
   return {
     name: creator.display_name,
     initials: initials(creator.display_name),
+    photoUrl: creator.photo,
     notificationUnread: notes.filter((item) => item.unread).length,
     messageUnread: unreadThreads,
     campaignCounts: creatorCampaignCounts(memberships.map((item) => item.status)),
@@ -126,6 +127,7 @@ export function mapProfile(creator: MockCreator): CreatorProfileView {
   return {
     name: creator.display_name,
     initials: initials(creator.display_name),
+    photoUrl: creator.photo,
     city: creator.city,
     stateLabel: stateLabel(creator.state),
     bio: creator.bio,

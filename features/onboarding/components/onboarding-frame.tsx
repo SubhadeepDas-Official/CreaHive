@@ -1,18 +1,10 @@
 import type { ReactNode } from "react"
 
-/** Full-viewport background for both creator and brand onboarding. It stays fixed, so scrolling cannot reveal the white page behind it. */
-
-const backdrop = "#140428"
+/** Full-page frame. The page behind it is the auth grid, so this layer stays clear. */
 
 export function OnboardingFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="fixed inset-0 overflow-hidden" style={{ backgroundColor: backdrop }}>
-      <style>{`html,body{background:${backdrop};overscroll-behavior:none}`}</style>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url(/marketing/onboarding-bg.png)" }}
-      />
+    <div className="fixed inset-0 overflow-hidden text-zinc-950">
       <div className="relative flex h-full items-center justify-center px-3 sm:px-6">
         {children}
       </div>

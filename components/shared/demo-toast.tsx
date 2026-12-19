@@ -29,7 +29,7 @@ export function DemoToastProvider({ children }: { children: React.ReactNode }) {
       {message ? (
         <p
           role="status"
-          className="fixed bottom-24 left-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 rounded-full bg-hive-lime px-4 py-3 text-center text-sm font-semibold text-zinc-950 shadow-lg lg:bottom-6"
+          className="fixed bottom-24 left-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 rounded-xl border-[2.5px] border-black bg-[#ffe14a] px-4 py-3 text-center text-sm font-extrabold text-zinc-950 shadow-[4px_4px_0_#111] lg:bottom-6"
         >
           {message}
         </p>

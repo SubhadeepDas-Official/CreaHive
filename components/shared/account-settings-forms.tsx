@@ -48,7 +48,13 @@ export function NotificationPrefs({
       <Pref label={paymentLabel} checked={prefs.payouts} onChange={(value) => setPrefs({ ...prefs, payouts: value })} />
       {error ? <p role="alert" className="text-sm text-rose-200">{error}</p> : null}
       {notice ? <p role="status" className="text-sm">{notice}</p> : null}
-      <button type="submit" className={limeButton}>Save preferences</button>
+      <button
+        type="submit"
+        className="inline-flex h-11 w-full items-center justify-center rounded-xl border-[2.5px] border-black px-4 text-sm font-extrabold text-zinc-950 shadow-[3px_3px_0_#111]"
+        style={{ backgroundColor: "#7fd4ff" }}
+      >
+        Save preferences
+      </button>
     </form>
   )
 }
@@ -77,7 +83,7 @@ export function PasswordForm({ save }: { save?: Save }) {
   const [notice, setNotice] = useState("")
   return (
     <form
-      className={`grid gap-3 p-4 ${glassPanel}`}
+      className={`settings-password-card grid gap-3 p-4 ${glassPanel}`}
       onSubmit={(event) => {
         event.preventDefault()
         const parsed = passwordChangeSchema.safeParse({ current, next, confirm })
@@ -128,7 +134,7 @@ export function DeleteForm({ save }: { save?: Save }) {
       <p className="text-sm text-white/70">Type DELETE to permanently delete this account and its sign-in.</p>
       <input value={confirm} onChange={(event) => setConfirm(event.target.value)} aria-label="Type DELETE" className={glassField} />
       {error ? <p role="alert" className="text-sm text-rose-200">{error}</p> : null}
-      <button type="submit" className="h-11 rounded-full bg-rose-200 px-4 text-sm font-semibold text-rose-950">Delete account</button>
+      <button type="submit" className="settings-delete-button inline-flex h-11 w-full items-center justify-center rounded-xl border-[2.5px] border-black bg-[#ff5a7a] px-4 text-sm font-extrabold text-zinc-950 shadow-[3px_3px_0_#111]">Delete account</button>
     </form>
   )
 }

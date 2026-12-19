@@ -10,6 +10,7 @@ import { attachmentKind, canInlineAudio } from "@/features/chat/files"
 import { messagePolicyError } from "@/features/chat/contact-filter"
 import { CoalescedRequests } from "@/features/chat/coalesced-requests"
 import { applyIncoming, mergeMessages } from "@/features/chat/message-state"
+import { adjustMessageUnread } from "@/features/chat/components/unread-provider"
 import type { ChatBootstrap, ChatInboxAction, LiveMessage, MessageDraft, SendMessageInput } from "@/features/chat/types"
 
 const eventMessage = z.object({ id: z.uuid(), conversation_id: z.uuid(), sender_id: z.uuid(), body: z.string(), seq: z.number(), created_at: z.string() })
@@ -17,6 +18,10 @@ type Pending = { input: SendMessageInput; draft: MessageDraft; uploadIds: (strin
 
 export function useLiveChat(initial: ChatBootstrap) {
   const [inbox, setInbox] = useState(initial), [threads, setThreads] = useState<Record<string, LiveMessage[]>>({})
+  const inboxRef = useRef(initial)
+  const threadsRef = useRef(threads)
+  inboxRef.current = inbox
+  threadsRef.current = threads
   const [loading, setLoading] = useState<string[]>([]), [hasEarlier, setHasEarlier] = useState<Record<string, boolean>>({})
   const [searches, setSearches] = useState<Record<string, { query: string; results: LiveMessage[] }>>({})
   const [inboxMatches, setInboxMatches] = useState<{ query: string; previews: Record<string, string> }>({ query: "", previews: {} })
@@ -94,14 +99,21 @@ export function useLiveChat(initial: ChatBootstrap) {
   }, [initial.viewer.id, load, merge, refresh])
   const open = useCallback((id: string) => { active.current = id; void load(id) }, [load])
   const markRead = useCallback((id: string, seq: number) => {
-    if (seq <= (read.current.get(id) ?? 0) || document.hidden) return
+    if (document.hidden) return
+    const thread = inboxRef.current.conversations.find(item => item.id === id)
+    const cursor = Math.max(read.current.get(id) ?? 0, thread?.lastReadSeq ?? 0)
+    if (seq <= cursor) return
     read.current.set(id, seq)
-    setInbox(previous => ({ ...previous, conversations: previous.conversations.map(thread => thread.id === id ? { ...thread, lastReadSeq: Math.max(thread.lastReadSeq, seq), unread: seq >= thread.latestSeq ? 0 : thread.unread } : thread) }))
+    const seen = (threadsRef.current[id] ?? []).filter(message => message.senderId !== initial.viewer.id && message.seq > cursor && message.seq <= seq).length
+    const nextUnread = !thread || seq >= thread.latestSeq ? 0 : Math.max(0, thread.unread - seen)
+    const drop = (thread?.unread ?? 0) - nextUnread
+    if (drop > 0) adjustMessageUnread(-drop)
+    setInbox(previous => ({ ...previous, conversations: previous.conversations.map(item => item.id === id ? { ...item, lastReadSeq: Math.max(item.lastReadSeq, seq), unread: nextUnread } : item) }))
     void markConversationRead({ conversationId: id, seq }).then(result => {
       if (!result.ok) { read.current.delete(id); setError(result.error); void refresh() }
       // The membership Realtime event reconciles the stored cursor; no extra inbox roundtrip.
     })
-  }, [refresh])
+  }, [initial.viewer.id, refresh])
   async function deliver(id: string) {
     const job = pending.current.get(id)
     if (!job || inFlight.current.has(id)) return

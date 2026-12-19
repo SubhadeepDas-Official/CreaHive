@@ -8,7 +8,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { OnboardingShell } from "@/components/shared/onboarding-shell"
-import { saveCampaignDraft } from "@/features/campaigns/actions"
+import { inviteCreator, publishCampaign, saveCampaignDraft } from "@/features/campaigns/actions"
 import { campaignFormValues } from "@/features/brand/campaign-form-values"
 import {
   campaignBasicsSchema,
@@ -26,6 +26,25 @@ import type { CampaignRecord } from "@/features/campaigns/types"
 import type { CreateCampaignInput } from "@/features/campaigns/campaign-schema"
 
 const stepTitles = ["Campaign basics", "Who you need", "Timeline and rules"]
+const stepForField: Record<string, number> = {
+  title: 0,
+  brief: 0,
+  deliverables: 0,
+  dos_and_donts: 0,
+  usage_rights: 0,
+  product_provided: 0,
+  spots_total: 1,
+  pay_per_creator_rupees: 1,
+  min_followers: 1,
+  required_niches: 1,
+  required_languages: 1,
+  apply_deadline: 2,
+  content_due_days: 2,
+  revision_rounds: 2,
+  review_window_days: 2,
+}
+const stepTones = ["#c6f135", "#ff9ec8", "#2ed3c7"]
+const stepCards = ["campaign-basics-card", "campaign-audience-card", "campaign-timeline-card"]
 const stepSchemas = [
   campaignBasicsSchema,
   campaignAudienceSchema,
@@ -54,6 +73,8 @@ export function CampaignForm({
     [errors, setErrors] = useState<Record<string, string>>({})
   const [notice, setNotice] = useState("")
   const [busy, setBusy] = useState(false)
+  const [draftId, setDraftId] = useState(campaign?.id)
+  const [inviteIds, setInviteIds] = useState<string[]>([])
   const router = useRouter()
   const { href } = useBrandUI()
   function setField<K extends keyof CreateCampaignInput>(
@@ -64,7 +85,10 @@ export function CampaignForm({
     setErrors((current) => ({ ...current, [key]: "" }))
     setNotice("")
   }
-  async function next() {
+  function cancel() {
+    router.push(href(routes.brandCampaigns))
+  }
+  async function finish(launch: boolean) {
     const candidate = {
       ...values,
       apply_deadline: fromKolkataInput(values.apply_deadline),
@@ -76,8 +100,10 @@ export function CampaignForm({
       const messages: Record<string, string> = {}
       for (const issue of result.error.issues)
         messages[String(issue.path[0] ?? "form")] = issue.message
+      const first = String(result.error.issues[0]?.path[0] ?? "")
+      if (first in stepForField) setStep(stepForField[first])
       setErrors(messages)
-      setNotice("Check the highlighted fields before continuing.")
+      setNotice("A required field is still empty. It is marked with a star.")
       return
     }
     setErrors({})
@@ -91,29 +117,53 @@ export function CampaignForm({
       return
     }
     setBusy(true)
-    const saved = await saveCampaignDraft(result.data, campaign?.id)
-    setBusy(false)
-    if (!saved.ok || !saved.id) {
-      setNotice(saved.ok ? "That draft could not be saved." : saved.message)
-      return
+    try {
+      const saved = await saveCampaignDraft(result.data, draftId)
+      if (!saved.ok || !saved.id) {
+        setNotice(saved.ok ? "That draft could not be saved." : saved.message)
+        return
+      }
+      const campaignId = saved.id
+      setDraftId(campaignId)
+      if (launch) {
+        const published = await publishCampaign(campaignId)
+        if (!published.ok) {
+          setNotice(published.message)
+          return
+        }
+        if (!paymentsEnabled && inviteIds.length) {
+          await Promise.all(inviteIds.map((creatorId) => inviteCreator(campaignId, creatorId)))
+        }
+      }
+      router.push(href(routes.brandCampaign(campaignId)))
+    } catch {
+      setNotice("That could not be saved. Refresh the page and try again.")
+    } finally {
+      setBusy(false)
     }
-    router.push(href(routes.brandCampaign(saved.id)))
   }
   const props = { values, errors, setField }
   return (
-    <div className="grid gap-3">
-      <Link
-        href={href(campaignView?.href ?? routes.brandCampaigns)}
-        className="text-sm text-white/70 hover:text-hive-lime"
-      >
-        ← Back to {campaignView?.label ?? "campaigns"}
-      </Link>
-      {!campaign && <CampaignListPicker initialListId={initialListId} creators={creators} onApply={(list, count) => {
-        setValues((current) => applyCreatorList(current, list, count))
-        setErrors({})
-        setNotice("List details applied. Review all campaign settings before saving.")
-      }} />}
+    <div className="flex h-[calc(100dvh-12rem)] min-h-0 flex-col gap-3 pr-1.5 pb-1.5 lg:h-[calc(100dvh-9rem)]">
+      {campaign ? (
+        <Link
+          href={href(campaignView?.href ?? routes.brandCampaigns)}
+          className="shrink-0 text-sm text-white/70 hover:text-hive-lime"
+        >
+          ← Back to {campaignView?.label ?? "campaigns"}
+        </Link>
+      ) : (
+        <CampaignListPicker initialListId={initialListId} creators={creators} onApply={(list, count) => {
+          setValues((current) => applyCreatorList(current, list, count))
+          setInviteIds(list.creatorIds)
+          setErrors({})
+          setNotice(list.details.trim() ? "List details applied. Review all campaign settings before saving." : "List name and spots applied. Write a brief if this list has no notes.")
+        }} />
+      )}
       <OnboardingShell
+        fill
+        className={stepCards[step]}
+        tone={stepTones[step]}
         step={step}
         total={3}
         title={`${campaign ? "Edit draft" : "New campaign"} · ${stepTitles[step]}`}
@@ -125,11 +175,12 @@ export function CampaignForm({
           setNotice("")
           setErrors({})
         }}
-        onNext={next}
+        onCancel={cancel}
+        onLaunch={() => void finish(true)}
+        onNext={() => void finish(false)}
         submitLabel="Save as draft"
-        className="min-h-[520px] max-w-none lg:max-w-4xl"
       >
-        <div className="grid min-h-0 gap-5 overflow-y-auto overscroll-contain py-4 pr-1">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden py-2">
           {step === 0 && <CampaignBasicsStep {...props} />}
           {step === 1 && <CampaignAudienceStep {...props} />}
           {step === 2 && <CampaignTimelineStep {...props} paymentsEnabled={paymentsEnabled} />}

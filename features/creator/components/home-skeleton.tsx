@@ -17,24 +17,21 @@ function Footer() {
 }
 function ChartSkeleton({ list = false }: { list?: boolean }) {
   return (
-    <SkeletonPanel>
-      <div className="flex justify-between gap-3">
-        <div className="grid flex-1 content-start gap-3">
-          <Bone className="size-8 rounded-xl" />
-          <Bone className="h-4 w-24" />
-          <Bone className="h-8 w-28" />
-          <Footer />
-        </div>
-        <Bone className="h-32 w-[4.5rem] rounded-2xl" />
-      </div>
+    <SkeletonPanel className="relative pr-[6.25rem]">
+      <Bone className="size-8 rounded-xl" />
+      <Bone className="h-4 w-24" />
+      <Bone className="h-8 w-28" />
+      <Bone className="h-4 w-36" />
+      <Footer />
       {list ? (
-        <div className="grid gap-3">
-          <CampaignRow />
-          <CampaignRow />
+        <div className="grid gap-2">
+          <Bone className="h-14 w-full" />
+          <Bone className="h-14 w-full" />
         </div>
       ) : (
         <Bone className="h-36 w-full" />
       )}
+      <Bone className="absolute top-4 right-4 bottom-4 w-16 rounded-2xl" />
     </SkeletonPanel>
   )
 }

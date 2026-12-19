@@ -9,9 +9,11 @@ import { ghostButton } from "@/components/shared/glass"
 export function MarkAllReadButton({
   markAll,
   disabled = false,
+  onCleared,
 }: {
   markAll: () => Promise<{ ok: boolean; message: string }>
   disabled?: boolean
+  onCleared?: () => void
 }) {
   const router = useRouter()
   const [pending, setPending] = useState(false)
@@ -23,7 +25,10 @@ export function MarkAllReadButton({
     const result = await markAll()
     setMessage(result.message)
     setPending(false)
-    if (result.ok) router.refresh()
+    if (result.ok) {
+      onCleared?.()
+      router.refresh()
+    }
   }
 
   return (

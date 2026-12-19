@@ -18,14 +18,16 @@ export function SettingsScreen({ prefs, payoutLast4, paymentsEnabled }: {
   return (
     <div className="grid gap-4">
       <PageHeader title="Settings" subtitle="These choices are saved to your account." />
-      <NotificationPrefs initial={prefs} save={saveNotificationPrefs} />
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <NotificationPrefs initial={prefs} save={saveNotificationPrefs} />
+        <PasswordForm save={updateAccountPassword} />
+      </div>
       {paymentsEnabled ? (
         <section className={`grid gap-3 p-4 ${glassPanel}`}>
           <h2 className="text-lg font-semibold">Payout details</h2>
           <PayoutForm save={saveCreatorPayout} savedLast4={payoutLast4} />
         </section>
       ) : null}
-      <PasswordForm save={updateAccountPassword} />
       <DeleteForm save={deleteOwnAccount} />
     </div>
   )

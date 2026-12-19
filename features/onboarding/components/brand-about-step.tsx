@@ -2,7 +2,7 @@
 
 import { categoryOptions } from "@/config/profile-options"
 import { CountedField } from "@/components/shared/counted-field"
-import { FieldMessage } from "@/components/shared/field-message"
+import { MissingMark } from "@/components/shared/required-mark"
 import { ImageUpload } from "@/features/onboarding/components/image-upload"
 import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import { BRAND_DESCRIPTION_MAX, onboardingCopy } from "@/features/onboarding/constants"
@@ -12,12 +12,12 @@ import type { BrandDraft } from "@/features/onboarding/brand-draft"
 
 export function BrandAboutStep({
   draft,
-  errors,
+  missing,
   onChange,
   onLogoBusy,
 }: {
   draft: BrandDraft
-  errors: Record<string, string>
+  missing: Record<string, string>
   onChange: (patch: Partial<BrandDraft>) => void
   onLogoBusy: (busy: boolean) => void
 }) {
@@ -29,13 +29,14 @@ export function BrandAboutStep({
             bucket="logos"
             placeholder={onboardingCopy.logoPlaceholder}
             previewUrl={draft.logo_url}
-            error={errors.logo_url}
+            showMark={Boolean(missing.logo_url)}
             onUploaded={(url) => onChange({ logo_url: url })}
             onBusy={onLogoBusy}
           />
           <div className="min-w-0 flex-1">
             <label className={onboardingLabel} htmlFor="brand-name">
               Brand name
+              <MissingMark missing={missing} field="brand_name" />
             </label>
             <input
               id="brand-name"
@@ -43,20 +44,16 @@ export function BrandAboutStep({
               maxLength={80}
               placeholder="e.g. Hearth & Co"
               onChange={(event) => onChange({ brand_name: event.target.value })}
+              aria-required="true"
               className={onboardingField}
             />
           </div>
         </div>
-        {errors.brand_name ? (
-          <div className="flex gap-3">
-            <span className="w-20 shrink-0" />
-            <FieldMessage message={errors.brand_name} />
-          </div>
-        ) : null}
       </div>
       <div className="flex min-h-0 flex-1 flex-col">
         <label className={onboardingLabel} htmlFor="description">
           Description
+          <MissingMark missing={missing} field="description" />
         </label>
         <CountedField
           id="description"
@@ -67,16 +64,17 @@ export function BrandAboutStep({
           placeholder="What do you sell?"
           onChange={(description) => onChange({ description })}
         />
-        <FieldMessage message={errors.description} />
       </div>
       <div className="shrink-0">
         <label className={onboardingLabel} htmlFor="category">
           Category
+          <MissingMark missing={missing} field="category" />
         </label>
         <select
           id="category"
           value={draft.category}
           onChange={(event) => onChange({ category: event.target.value })}
+          aria-required="true"
           className={`${onboardingField} bg-zinc-950/70`}
         >
           <option value="">Choose a category</option>
@@ -86,11 +84,11 @@ export function BrandAboutStep({
             </option>
           ))}
         </select>
-        <FieldMessage message={errors.category} />
       </div>
       <div className="shrink-0">
         <label className={onboardingLabel} htmlFor="website">
           Website or Instagram
+          <MissingMark missing={missing} field="website_or_instagram" />
         </label>
         <input
           id="website"
@@ -99,9 +97,9 @@ export function BrandAboutStep({
           autoCapitalize="none"
           autoCorrect="off"
           onChange={(event) => onChange({ website_or_instagram: event.target.value })}
+          aria-required="true"
           className={onboardingField}
         />
-        <FieldMessage message={errors.website_or_instagram} />
       </div>
     </div>
   )

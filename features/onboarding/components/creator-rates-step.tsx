@@ -1,6 +1,6 @@
 "use client"
 
-import { FieldMessage } from "@/components/shared/field-message"
+import { MissingMark } from "@/components/shared/required-mark"
 import { onboardingField, onboardingLabel } from "@/components/shared/form-styles"
 import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
@@ -8,11 +8,11 @@ import type { CreatorDraft } from "@/features/onboarding/creator-draft"
 
 export function CreatorRatesStep({
   draft,
-  errors,
+  missing,
   onChange,
 }: {
   draft: CreatorDraft
-  errors: Record<string, string>
+  missing: Record<string, string>
   onChange: (patch: Partial<CreatorDraft>) => void
 }) {
   return (
@@ -21,6 +21,7 @@ export function CreatorRatesStep({
         <div>
           <label className={onboardingLabel} htmlFor="price">
             Starting price (₹)
+            <MissingMark missing={missing} field="starting_price" />
           </label>
           <input
             id="price"
@@ -28,13 +29,14 @@ export function CreatorRatesStep({
             inputMode="numeric"
             placeholder="e.g. 2500"
             onChange={(event) => onChange({ starting_price: event.target.value })}
+            aria-required="true"
             className={onboardingField}
           />
-          <FieldMessage message={errors.starting_price} />
         </div>
         <div>
           <label className={onboardingLabel} htmlFor="days">
             Turnaround (days)
+            <MissingMark missing={missing} field="turnaround_days" />
           </label>
           <input
             id="days"
@@ -42,13 +44,14 @@ export function CreatorRatesStep({
             inputMode="numeric"
             placeholder="e.g. 5"
             onChange={(event) => onChange({ turnaround_days: event.target.value })}
+            aria-required="true"
             className={onboardingField}
           />
-          <FieldMessage message={errors.turnaround_days} />
         </div>
         <div>
           <label className={onboardingLabel} htmlFor="instagram">
             Instagram handle
+            <MissingMark missing={missing} field="instagram_handle" />
           </label>
           <input
             id="instagram"
@@ -57,13 +60,14 @@ export function CreatorRatesStep({
             autoCapitalize="none"
             autoCorrect="off"
             onChange={(event) => onChange({ instagram_handle: event.target.value })}
+            aria-required="true"
             className={onboardingField}
           />
-          <FieldMessage message={errors.instagram_handle} />
         </div>
         <div>
           <label className={onboardingLabel} htmlFor="followers">
             Instagram followers
+            <MissingMark missing={missing} field="instagram_followers" />
           </label>
           <input
             id="followers"
@@ -71,9 +75,9 @@ export function CreatorRatesStep({
             inputMode="numeric"
             placeholder="e.g. 12000"
             onChange={(event) => onChange({ instagram_followers: event.target.value })}
+            aria-required="true"
             className={onboardingField}
           />
-          <FieldMessage message={errors.instagram_followers} />
         </div>
       </div>
       <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-white/90">

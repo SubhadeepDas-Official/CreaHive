@@ -32,7 +32,7 @@ export function ScrollMenu({
       role="listbox"
       aria-label={label}
       aria-orientation="vertical"
-      className={`hide-scrollbar relative grid h-full content-start overflow-y-auto overscroll-contain rounded-2xl border border-white/15 ${comfortable ? "auto-rows-[44px]" : "auto-rows-[20%]"}`}
+      className={`hide-scrollbar relative grid h-full content-start gap-1 overflow-y-auto overscroll-contain rounded-2xl border-[2.5px] border-black bg-white p-1 ${comfortable ? "auto-rows-[44px]" : "auto-rows-[2.25rem]"}`}
     >
       {items.map((item) => {
         const selected = item.id === value
@@ -67,7 +67,7 @@ export function ScrollMenu({
             }}
             ref={selected ? keepSelectedVisible : undefined}
             onClick={() => onChange(item.id)}
-            className={`flex items-center justify-center rounded-lg px-1 text-center text-xs font-semibold ${selected ? "bg-hive-lime text-zinc-950" : "text-white/70 hover:bg-white/10"}`}
+            className={`flex items-center justify-center rounded-xl px-1 text-center text-xs font-semibold ${selected ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[2px_2px_0_#111]" : "text-zinc-700"}`}
           >
             {item.label}
           </button>

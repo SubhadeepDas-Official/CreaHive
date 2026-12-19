@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ChevronDown, Clapperboard, Compass } from "lucide-react"
 import { usePageParam } from "@/components/layout/use-page-param"
 import { sectionMenus } from "@/config/dashboard-navigation"
+import { routes } from "@/config/routes"
 import { showSamePage } from "@/lib/instant-search"
 import {
   CREATOR_CAMPAIGN_COUNTS_EVENT,
@@ -46,7 +47,7 @@ export function BrandSectionNav(props: {
       fallback={
         <button
           type="button"
-          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-white/80"
+          className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-bold text-zinc-800"
           disabled
         >
           <Icon size={18} aria-hidden />
@@ -105,8 +106,25 @@ function SectionDisclosure({
     if (!desktop && popover.current?.matches(":popover-open"))
       popover.current.hidePopover()
   }
+  const createHref = preview
+    ? routes.brandCampaignNew.replace(/^\/brand/, "/preview/brand")
+    : routes.brandCampaignNew
+  const creating =
+    section === "campaigns" &&
+    (pathname === `${base}/new` || pathname.startsWith(`${base}/new/`))
   const links = (
     <div className="grid gap-1" aria-label={config.viewsLabel}>
+      {section === "campaigns" && (
+        <Link
+          href={createHref}
+          prefetch={false}
+          aria-current={creating ? "page" : undefined}
+          onClick={(event) => openView(event, event.currentTarget.href, desktop, close)}
+          className={`flex min-w-0 items-center rounded-lg px-3 py-2 text-sm font-semibold ${creating ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[2px_2px_0_#111]" : "text-zinc-800 hover:bg-[#fff7c2]"}`}
+        >
+          Create new campaign
+        </Link>
+      )}
       {config.items.map((item) => {
         const current = active && selected === item.id
         return (
@@ -120,7 +138,7 @@ function SectionDisclosure({
             prefetch={false}
             aria-current={current ? (onList ? "page" : "location") : undefined}
             onClick={(event) => openView(event, event.currentTarget.href, desktop, close)}
-            className={`flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm ${current ? "bg-hive-lime text-zinc-950" : "text-white/80 hover:bg-white/10"}`}
+            className={`flex min-w-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${current ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[2px_2px_0_#111]" : "text-zinc-800 hover:bg-[#fff7c2]"}`}
           >
             <span>{item.label}</span>
             {shownCounts?.[item.id] !== undefined && (
@@ -157,10 +175,10 @@ function SectionDisclosure({
             ? () => setDisclosure({ path: pathname, open: !open })
             : undefined
         }
-        className={`flex w-full rounded-2xl font-medium ${desktop ? "items-center gap-3 px-3 py-2.5 text-sm" : "flex-col items-center gap-1 px-1 py-2 text-[10px] leading-none"} ${active ? "bg-hive-lime text-zinc-950" : "text-white/80 hover:bg-white/10"}`}
+        className={`flex w-full rounded-2xl font-bold ${desktop ? "items-center gap-2 px-2.5 py-2.5 text-[13px]" : "flex-col items-center gap-1 px-1 py-2 text-[10px] leading-none"} ${active ? "border-[2.5px] border-black bg-[#ffe14a] text-zinc-950 shadow-[3px_3px_0_#111]" : "border-[2.5px] border-transparent text-zinc-800 hover:border-black hover:bg-[#fff7c2]"}`}
       >
         <Icon size={18} aria-hidden />
-        <span>{desktop ? config.label : config.short}</span>
+        <span className="whitespace-nowrap">{desktop ? config.label : config.short}</span>
         {desktop && (
           <ChevronDown
             size={16}
@@ -181,7 +199,7 @@ function SectionDisclosure({
           }}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="my-2 ml-5 border-l border-white/20 pl-2">
+            <div className="my-2 ml-5 border-l-[2.5px] border-black pl-2">
               {links}
             </div>
           </div>
@@ -199,7 +217,7 @@ function SectionDisclosure({
               open: event.currentTarget.matches(":popover-open"),
             })
           }
-          className="dashboard-overlay fixed inset-x-4 top-auto bottom-20 m-0 max-h-[70dvh] w-auto max-w-none overflow-y-auto rounded-2xl border border-white/30 p-3 text-white shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none"
+          className="dashboard-overlay fixed inset-x-4 top-auto bottom-20 m-0 max-h-[70dvh] w-auto max-w-none overflow-y-auto rounded-xl border-[2.5px] border-black bg-white p-3 text-zinc-950 shadow-[4px_4px_0_#111]"
         >
           <h2 className="mb-2 px-3 text-sm font-semibold">{config.label}</h2>
           {links}

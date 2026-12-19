@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Bell } from "lucide-react"
 import { dashboardLinks } from "@/config/dashboard-navigation"
+import { ProfilePhoto } from "@/components/shared/profile-photo"
 import { useDemoToast } from "@/components/shared/demo-toast"
 import type { DashboardRole } from "@/types/dashboard"
 
@@ -13,6 +14,7 @@ import type { DashboardRole } from "@/types/dashboard"
 export function DashboardMenu({
   name,
   initials,
+  photoUrl,
   unread,
   logout,
   role = "creator",
@@ -20,6 +22,7 @@ export function DashboardMenu({
 }: {
   name: string
   initials: string
+  photoUrl?: string
   unread: number
   logout: () => Promise<void>
   role?: DashboardRole
@@ -88,14 +91,14 @@ export function DashboardMenu({
       <Link
         href={url(links.notifications)}
         prefetch={true}
-        className="relative grid size-11 place-items-center rounded-full border border-white/30 bg-white/10 text-white"
+        className="relative grid size-11 place-items-center rounded-xl border-[2.5px] border-black bg-white text-zinc-950 shadow-[3px_3px_0_#111]"
         aria-label={
           unread > 0 ? `Notifications, ${unread} unread` : "Notifications"
         }
       >
         <Bell size={18} />
         {unread > 0 ? (
-          <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-hive-lime px-1 text-[10px] font-semibold text-zinc-950">
+          <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-md border-[2px] border-black bg-[#ff5a7a] px-1 text-[10px] font-extrabold text-zinc-950">
             {unread}
           </span>
         ) : null}
@@ -103,7 +106,7 @@ export function DashboardMenu({
       <div className="relative" ref={box} onKeyDown={handleMenuKey}>
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full bg-hive-lime text-sm font-semibold text-zinc-950"
+          className="grid size-11 place-items-center overflow-hidden rounded-xl border-[2.5px] border-black bg-[#ffe14a] text-sm font-extrabold text-zinc-950 shadow-[3px_3px_0_#111]"
           aria-expanded={open}
           aria-haspopup="menu"
           onPointerEnter={() => router.prefetch(settingsHref)}
@@ -111,11 +114,15 @@ export function DashboardMenu({
           onClick={() => setOpen((value) => !value)}
         >
           <span className="sr-only">{name}</span>
-          {initials}
+          <ProfilePhoto
+            src={photoUrl}
+            initials={initials}
+            className="size-11 text-sm font-extrabold text-zinc-950"
+          />
         </button>
         {open ? (
           <div
-            className="dashboard-overlay absolute right-0 z-30 mt-2 w-44 rounded-2xl border border-white/30 p-1 text-sm text-white shadow-xl"
+            className="dashboard-overlay absolute right-0 z-30 mt-2 w-44 rounded-xl border-[2.5px] border-black bg-white p-1 text-sm font-semibold text-zinc-950 shadow-[4px_4px_0_#111]"
             role="menu"
           >
             <MenuLink href={url(links.profile)} onClick={() => setOpen(false)}>
@@ -128,7 +135,7 @@ export function DashboardMenu({
               <button
                 type="button"
                 role="menuitem"
-                className="w-full rounded-xl px-3 py-2 text-left hover:bg-white/10"
+                className="w-full rounded-lg px-3 py-2 text-left font-bold hover:bg-[#fff7c2]"
                 onClick={() => toast("Log out from your account. This preview has no session.")}
               >
                 Log out
@@ -137,7 +144,7 @@ export function DashboardMenu({
               <form action={logout}>
                 <button
                   type="submit"
-                  className="w-full rounded-xl px-3 py-2 text-left hover:bg-white/10"
+                  className="w-full rounded-lg px-3 py-2 text-left font-bold hover:bg-[#fff7c2]"
                   role="menuitem"
                 >
                   Log out
@@ -165,7 +172,7 @@ function MenuLink({
       href={href}
       prefetch={true}
       role="menuitem"
-      className="block rounded-xl px-3 py-2 hover:bg-white/10"
+      className="block rounded-lg px-3 py-2 font-bold hover:bg-[#fff7c2]"
       onClick={onClick}
     >
       {children}

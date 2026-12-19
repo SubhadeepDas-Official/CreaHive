@@ -1,7 +1,7 @@
 /** Preview is unavailable in production and never fetches a session or changes a role. */
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { DashboardThemeSurface } from "@/components/layout/dashboard-theme-surface"
+import { DashboardThemeSurface, dashboardOffWhite } from "@/components/layout/dashboard-theme-surface"
 import {
   BrandShellSkeleton,
   BrandRouteSkeleton,
@@ -20,7 +20,7 @@ export default function BrandPreviewLayout({
 }) {
   if (process.env.NODE_ENV !== "development") notFound()
   return (
-    <DashboardThemeSurface>
+    <DashboardThemeSurface backdrop={dashboardOffWhite}>
       <Suspense
         fallback={
           <Suspense fallback={<BrandShellSkeleton />}>

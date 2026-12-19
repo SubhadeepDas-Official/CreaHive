@@ -1,11 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type CSSProperties } from "react"
 import { Archive, Pencil, Trash2 } from "lucide-react"
 import { Dialog } from "@/components/shared/dialog"
 import { EmptyState } from "@/components/shared/empty-state"
 import { glassPanel, ghostButton, limeButton } from "@/components/shared/glass"
 import { formatPaise } from "@/lib/money"
+import { mixedCardFills } from "@/features/brand/card-fills"
 import { launchMonthLabel } from "@/features/brand/creator-lists"
 import { useBrandUI } from "./brand-ui-provider"
 import type { BrandCreator, CreatorList } from "@/features/brand/types"
@@ -27,10 +28,15 @@ export function CreatorListManager({ creators, onOpen, onEdit }: {
         <EmptyState title="Plan your next campaign" body="Create a list, then save creators to it with the heart button." />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {lists.map((list) => {
+          {mixedCardFills(lists.map((item) => item.id)).map((fill, index) => {
+            const list = lists[index]
             const members = creators.filter((creator) => list.creatorIds.includes(creator.id))
             return (
-              <article key={list.id} className={`${glassPanel} flex min-w-0 flex-col gap-3 p-5`}>
+              <article
+                key={list.id}
+                className={`creator-card-fill ${glassPanel} flex min-w-0 flex-col gap-3 p-5`}
+                style={{ "--card-fill": fill } as CSSProperties}
+              >
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="min-w-0 break-words text-lg font-semibold">{list.name}</h2>
                   <button

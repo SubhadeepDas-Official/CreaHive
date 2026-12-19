@@ -49,10 +49,18 @@ function ScreenBody({
         ))}
       </div>
     )
-  if (screen === "new" || screen === "edit") return <>
-    {screen === "new" && <SkeletonPanel className="lg:max-w-4xl"><Bone className="h-5 w-48" /><Bone className="h-11 w-full" /></SkeletonPanel>}
-    <CampaignFormSkeleton />
-  </>
+  if (screen === "new" || screen === "edit")
+    return (
+      <div className="flex h-[calc(100dvh-12rem)] min-h-0 flex-col gap-3 pr-1.5 pb-1.5 lg:h-[calc(100dvh-9rem)]">
+        {screen === "new" && (
+          <SkeletonPanel className="campaign-list-card shrink-0">
+            <Bone className="h-5 w-48" />
+            <Bone className="h-11 w-full" />
+          </SkeletonPanel>
+        )}
+        <CampaignFormSkeleton />
+      </div>
+    )
   if (screen === "workspace")
     return (
       <>
@@ -115,7 +123,7 @@ function ScreenBody({
     return (
       <>
         <SkeletonPanel className="flex flex-wrap items-center gap-4 p-5">
-          <Bone className="size-20 shrink-0 rounded-3xl" />
+          <Bone className="size-20 shrink-0 rounded-full" />
           <div className="grid min-w-0 flex-1 gap-2">
             <Bone className="h-6 w-40" />
             <Bone className="h-4 w-48" />
@@ -131,12 +139,28 @@ function ScreenBody({
   if (screen === "settings")
     return (
       <>
-        {["h-32", "h-72", "h-56", "h-36"].map((height, index) => (
-          <SkeletonPanel key={index}>
-            <Bone className="h-7 w-48" />
-            <Bone className={`${height} w-full`} />
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <SkeletonPanel>
+            <Bone className="h-7 w-36" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 w-40 rounded-full" />
           </SkeletonPanel>
-        ))}
+          <SkeletonPanel className="settings-password-card">
+            <Bone className="h-7 w-44" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 rounded-full" />
+            <Bone className="h-11 w-40 rounded-full" />
+          </SkeletonPanel>
+        </div>
+        <SkeletonPanel>
+          <Bone className="h-7 w-36" />
+          <Bone className="h-5 w-72" />
+          <Bone className="h-11 rounded-full" />
+          <Bone className="h-11 w-36 rounded-full" />
+        </SkeletonPanel>
       </>
     )
   if (screen === "notifications")
@@ -165,9 +189,9 @@ export function BrandPageSkeleton({
     <section role="status" aria-label={`Loading brand ${screen}`}>
       <span className="sr-only">Loading {screen}</span>
       <div aria-hidden="true" className="grid gap-4">
-        {screen === "new" || screen === "edit" ? (
+        {screen === "edit" ? (
           <Bone className="h-5 w-40" />
-        ) : (
+        ) : screen === "new" ? null : (
           <div className="flex flex-wrap items-end justify-between gap-3">
             <SkeletonHeader multiline titleBadge={screen === "workspace"} />
             {screen === "explore" && (

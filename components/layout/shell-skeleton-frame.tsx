@@ -4,7 +4,6 @@ import {
   brandCampaignNavigation,
   creatorCampaignNavigation,
 } from "@/config/dashboard-navigation"
-import { DashboardStars } from "@/components/layout/dashboard-stars"
 import { glassPanel } from "@/components/shared/glass"
 import { Bone } from "@/components/shared/skeleton-parts"
 import type { DashboardRole } from "@/types/dashboard"
@@ -20,10 +19,9 @@ export function ShellSkeletonFrame({
 }) {
   return (
     <div
-      className="relative isolate min-h-dvh bg-black text-white"
-      style={{ backgroundColor: "var(--creator-backdrop, #000)" }}
+      className="relative isolate min-h-dvh bg-white text-zinc-950"
+      style={{ backgroundColor: "var(--creator-backdrop, #fff)" }}
     >
-      <DashboardStars />
       <div className="flex min-h-dvh w-full lg:gap-8 lg:py-4 lg:pr-5 lg:pl-5">
         <aside
           aria-hidden="true"
@@ -42,7 +40,8 @@ export function ShellSkeletonFrame({
                     <Bone className="h-5 w-28" />
                   </div>
                   {item.icon === "campaigns" && campaignExpanded && (
-                      <div className="ml-5 grid gap-3 border-l border-white/15 py-2 pl-3">
+                      <div className="ml-5 grid gap-3 border-l-[2.5px] border-black py-2 pl-3">
+                        {role === "brand" && <Bone className="h-5 w-40" />}
                         {(role === "brand"
                           ? brandCampaignNavigation
                           : creatorCampaignNavigation
@@ -55,8 +54,8 @@ export function ShellSkeletonFrame({
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-3 py-2">
-            <Bone className="size-9 shrink-0 rounded-full" />
+          <div className="mx-1.5 mb-1 flex items-center gap-3 rounded-xl border-[2.5px] border-black bg-[#fff36a] px-3 py-2 shadow-[3px_3px_0_#111]">
+            <Bone className="size-9 shrink-0 rounded-lg border-[2.5px] border-black bg-white" />
             <div className="grid gap-1">
               <Bone className="h-5 w-24" />
               <Bone className="h-4 w-14" />
@@ -70,9 +69,8 @@ export function ShellSkeletonFrame({
           >
             <Bone className="h-6 w-20 lg:h-5 lg:w-16" />
             <div className="flex items-center gap-2">
-              <Bone className="size-11 shrink-0 rounded-full" />
-              <Bone className="h-11 w-[4.75rem] shrink-0 rounded-full" />
-              <Bone className="size-11 shrink-0 rounded-full" />
+              <Bone className="size-11 shrink-0 rounded-xl" />
+              <Bone className="size-11 shrink-0 rounded-xl" />
             </div>
           </div>
           <div className="flex-1 px-4 py-4 lg:px-0">{children}</div>
